@@ -6,6 +6,17 @@ description: Release notes and notable changes for OSTT.
 
 ## [Unreleased]
 
+## 0.0.37 - 2026-12-02
+
+### Added
+
+- `ostt process - ACTION` processes text read from stdin instead of a history entry, e.g. `echo "some text" | ostt process - clean`. Integrations that transcribe and then process, such as the Omarchy dictation plugin, use it to process exactly the text they have, even if another transcription is saved in between.
+
+### Fixed
+
+- The background daemon no longer restarts every few seconds while a cloud model is selected. Its service started it, it failed because there was no local model to load, and the service started it again. It now exits cleanly and stays stopped. Choosing a local model later starts it again on the next transcription.
+- `ostt completions install zsh` writes to `/usr/local/share/zsh/site-functions` on Linux too, not `/usr/share/zsh/site-functions`. A copy there that no package owns made pacman refuse to install the OSTT packages ("exists in filesystem"). If you installed zsh completions this way before, remove the old file with `sudo rm /usr/share/zsh/site-functions/_ostt` before installing an OSTT package.
+
 ## 0.0.36 - 2026-11-30
 
 ### Added
