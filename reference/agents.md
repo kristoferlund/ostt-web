@@ -72,7 +72,7 @@ Runs `hermes chat` with the `bot_room` toolset, which has no tools and keeps MCP
 
 Runs `copilot -p` with the prompt as an argument. Copilot reads a piped prompt only without `-p`, and without `-p` it refuses `-s`, so the answer would come after a list of the disabled tools. `--available-tools=ask_user` leaves the model only that tool, which `--no-ask-user` then disables. Deny rules cover the rest; non-interactive mode requires `--allow-all-tools`, and the deny rules win over it. Built-in MCP servers and custom instructions are off.
 
-Because the prompt is visible to other local users, the [Omarchy dictation](/guide/platforms/omarchy-dictation) setup does not offer Copilot.
+Because the prompt is visible to other local users, the [Omarchy dictation plugin](/guide/plugins/omarchy) setup does not offer Copilot.
 
 ### Grok
 

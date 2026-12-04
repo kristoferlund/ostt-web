@@ -21,6 +21,7 @@ const columns = [
     links: [
       { text: 'Choosing a model', href: '/guide/choosing-a-model' },
       { text: 'Local models', href: '/guide/local-models' },
+      { text: 'Streaming transcription', href: '/guide/streaming' },
       { text: 'GPU acceleration', href: '/guide/gpu-acceleration' },
       { text: 'Daemon mode', href: '/guide/daemon' },
       { text: 'External engines', href: '/guide/external-engines' },
@@ -28,12 +29,12 @@ const columns = [
     ]
   },
   {
-    title: 'Platforms',
+    title: 'Platforms & Plugins',
     links: [
-      { text: 'Linux & macOS', href: '/' },
-      { text: 'Omarchy dictation', href: '/omarchy' },
+      { text: 'Dictation plugins', href: '/guide/plugins' },
+      { text: 'Omarchy plugin overview', href: '/omarchy' },
+      { text: 'Omarchy plugin guide', href: '/guide/plugins/omarchy' },
       { text: 'macOS setup', href: '/guide/platforms/macos' },
-      { text: 'Omarchy dictation setup', href: '/guide/platforms/omarchy-dictation' },
       { text: 'Hyprland setup', href: '/guide/platforms/hyprland' },
       { text: 'GNOME setup', href: '/guide/platforms/gnome' },
       { text: 'KDE Plasma setup', href: '/guide/platforms/kde' }

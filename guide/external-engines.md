@@ -6,7 +6,7 @@ description: Connect OSTT to custom local or remote transcription engines with c
 
 OSTT can call transcription engines that it does not bundle. Use this when you already run another ASR engine locally, on another machine, or behind an OpenAI-compatible API.
 
-OSTT's built-in local support covers Parakeet and Whisper GGUF models (see [Local Models](./local-models.md)). Other engines such as faster-whisper, onnx-asr, Cohere Transcribe, Moonshine, SenseVoice, Paraformer, Dolphin, Omnilingual, Speaches, LocalAI, and custom wrappers each have their own runtime and setup. OSTT calls them instead of bundling them.
+OSTT's built-in local support covers Parakeet, Whisper, Moonshine, and Voxtral GGUF/GGML models (see [Local Models](./local-models.md) and [Streaming Transcription](./streaming.md)). Other engines such as faster-whisper, onnx-asr, Cohere Transcribe, SenseVoice, Paraformer, Dolphin, Omnilingual, Speaches, LocalAI, and custom wrappers each have their own runtime and setup. OSTT calls them instead of bundling them.
 
 There are two external engine types:
 
