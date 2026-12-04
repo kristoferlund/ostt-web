@@ -83,7 +83,7 @@ Streaming gives you two ways to dictate, controlled by the **Type while speaking
 ### Type While Speaking ON (Default)
 
 - As OSTT commits stable words, the plugin types them directly into the focused Wayland window while you are still talking (`wtype -`, sent over stdin so spoken words never appear in process arguments).
-- Window focus is re-checked before every typed chunk. If you click into another window mid-dictation, live typing stops immediately and the complete final transcript is copied to your clipboard instead.
+- Window focus is re-checked before every typed chunk. If you switch to another window mid-dictation (for example to look something up in a browser), live typing pauses so nothing leaks into the other app, then catches up automatically when you return to the original window. Only if you finish dictation while still in a different window is the full transcript copied to your clipboard instead.
 - If `wtype` fails (for example in an XWayland app), the plugin automatically falls back to `ostt paste` once you stop speaking.
 
 ### Type While Speaking OFF (Background Streaming)
