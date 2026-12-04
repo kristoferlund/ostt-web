@@ -92,7 +92,7 @@ With ffmpeg installed, any other ffmpeg codec and options work too, for example 
 
 OSTT also reads audio files itself: WAV, AIFF, CAF, MP3, MP2, FLAC, Ogg Vorbis, Opus (`.ogg`, `.opus`, WebM), M4A/MP4/MOV with AAC or ALAC, Matroska and ADTS AAC. ffmpeg, when installed, adds other formats such as AMR, WMA and Speex.
 
-Local Whisper and Parakeet models record as `pcm_s16le -ar 16000` automatically, so `[audio].output_format` only affects cloud providers. To override the format for one provider or model, set `output_format` under `[provider]` or `[provider."model"]`. A model setting wins over a provider setting, which wins over `[audio]`.
+Local Parakeet, Whisper, Moonshine, and Voxtral models record as `pcm_s16le -ar 16000` automatically, so `[audio].output_format` only affects cloud providers. To override the format for one provider or model, set `output_format` under `[provider]` or `[provider."model"]`. A model setting wins over a provider setting, which wins over `[audio]`.
 
 ### visualization
 

@@ -4,9 +4,9 @@ description: Keep a local model loaded in a background process to eliminate per-
 
 # Daemon Mode
 
-When OSTT transcribes with a local model, it loads the model from disk on every call and releases it when done. Loading takes from under a second for small models to several seconds for large ones.
+When OSTT transcribes with a local model (Whisper, Parakeet, Moonshine, or Voxtral), it loads the model from disk on every call and releases it when done. Loading takes from under a second for small models to several seconds for large ones.
 
-Daemon mode keeps the model loaded in a background process. Start it manually, or install it as a login service.
+Daemon mode keeps the model loaded in a background process so both file/batch transcription and [streaming transcription](./streaming.md) start in under a millisecond. Start it manually, or install it as a login service.
 
 The daemon has no `ostt.toml` settings. It serves the active local model selected with `ostt model`. Without a running daemon, local transcription loads the model in the OSTT process. Cloud providers are not affected.
 
@@ -90,7 +90,7 @@ The service loads the model that is active when it starts. Selecting another loc
 
 ## Model Screen
 
-Press `s` on the `ostt model` screen to start or stop the daemon. Starting needs an active local model.
+Press `s` on the `ostt model` screen to start or stop the daemon. Starting needs an active local model. When you activate a streaming model in the **Local Streaming** tab while the daemon is stopped, OSTT offers to start it right away so streaming sessions do not pay model load latency.
 
 The footer shows the daemon's state, the model it has loaded and its backend, for example `daemon on · parakeet-ultra · CUDA0`. It updates every two seconds, so a daemon started or stopped elsewhere shows up too.
 

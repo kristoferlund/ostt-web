@@ -6,7 +6,7 @@ description: Set up OSTT on Omarchy and Hyprland. The installer binds ALT+SPACE 
 
 Omarchy is an Arch-based desktop built on Hyprland. There are two ways to use OSTT on it, and they work side by side:
 
-- **The dictation plugin** (Omarchy 4.5 or later) makes OSTT the program behind Omarchy's own dictation keys. Hold a key, speak, and the text is pasted into the focused app, with no terminal. See [Omarchy Dictation](./omarchy-dictation.md).
+- **The dictation plugin** (Omarchy 4.5 or later) makes OSTT the program behind Omarchy's own dictation keys. Hold a key, speak, and the text is streamed or pasted into the focused app, with no terminal. See [Omarchy Dictation Plugin](/guide/plugins/omarchy).
 - **The OSTT popup**, covered on this page, opens a small floating terminal from a hotkey on any workspace. It copies the transcript to the clipboard, or opens Omarchy's default coding agent with your spoken prompt.
 
 ## Install

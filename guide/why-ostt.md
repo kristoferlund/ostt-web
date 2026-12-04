@@ -16,7 +16,7 @@ Many popular dictation tools focus on macOS, Windows, and mobile. OSTT is built 
 
 ### Local Models on Your Own Hardware
 
-Parakeet and Whisper models run on OSTT's built-in engine, with full GPU support through the Metal, CUDA, and Vulkan builds, or on the CPU. Once a model is downloaded, audio never leaves your machine. [Daemon mode](./daemon.md) keeps the model loaded between recordings, so dictation does not wait for it to load.
+Parakeet, Whisper, Moonshine, and Voxtral models run on OSTT's built-in engine, with full GPU support through the Metal, CUDA, and Vulkan builds, or on the CPU. Once a model is downloaded, audio never leaves your machine. [Daemon mode](./daemon.md) keeps the model loaded between recordings, and [local streaming models](./streaming.md) transcribe incrementally while you speak.
 
 The local list includes [Klang Pianissimo for Swedish and Danish](/guide/pianissimo), language-specific Parakeet fine-tunes by [Klang AI](https://klang.ai/), alongside multilingual Parakeet, KB-Whisper, and NB-Whisper. You can choose a model trained for your language without sending audio to a cloud provider; the Pianissimo guide covers its language-setting requirement and CLI compatibility.
 
@@ -74,14 +74,14 @@ This table is a high-level comparison against common voice-to-text tools. Capabi
 | Retry same recording with another model | Yes | Rare |
 | AI post-processing | Yes | Often yes |
 | Bash/shell post-processing | Yes | No |
-| Context/screen awareness | Yes, per app and opt-in, on Omarchy | Often yes, sometimes paid |
-| Streaming transcription | No | Often yes |
+| Context/screen awareness | Yes, per app and opt-in, via [Dictation Plugins](/guide/plugins) | Often yes, sometimes paid |
+| Streaming transcription | Yes (local streaming models & [Dictation Plugins](/guide/plugins)) | Often yes |
 | Paste into the focused app | Yes | Often yes |
 | On-device transcription | Yes | Sometimes |
 
 ## What OSTT Does Not Try To Be
 
-OSTT is not trying to be a mobile dictation app or a real-time streaming transcription overlay. Those are valid tools, but they pull in a different direction from a terminal-native, scriptable tool. Screen context is opt-in: with the [Omarchy dictation plugin](/guide/platforms/omarchy-dictation), only the apps you choose send a screenshot to your agent.
+OSTT is not trying to be a mobile dictation app or a walled-garden cloud subscription. Screen context is always opt-in: with the [Omarchy dictation plugin](/guide/plugins/omarchy), only the apps you choose send a screenshot to your agent, and live typing during streaming can be turned off if you prefer the full transcript pasted at once when you stop speaking.
 
 OSTT optimizes for control, composability, provider choice, and developer workflows. If you want voice input that behaves like a command-line tool, OSTT is built for that niche.
 

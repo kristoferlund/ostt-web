@@ -4,7 +4,7 @@ description: Install OSTT, choose a transcription model, record from the termina
 
 # Getting Started
 
-OSTT is an open source speech-to-text tool for the terminal. It records from your microphone and transcribes on your own machine with local Parakeet and Whisper models, with full GPU support and no account or API key. A cloud provider is an option when you want one. The text goes wherever you need it: stdout, the clipboard, a file, the app you were typing in, or an AI prompt or shell command first.
+OSTT is an open source speech-to-text tool for the terminal. It records from your microphone and transcribes on your own machine with local Parakeet, Whisper, Moonshine, and Voxtral models (including [streaming models](./streaming.md)), with full GPU support and no account or API key. A cloud provider is an option when you want one. The text goes wherever you need it: stdout, the clipboard, a file, the app you were typing in, or an AI prompt or shell command first.
 
 This page takes you from install to dictating with a hotkey. [Why OSTT?](./why-ostt.md) explains how it compares with other dictation tools.
 
@@ -34,7 +34,7 @@ To browse every model, open the model picker:
 ostt model
 ```
 
-The **Local models** section downloads and activates offline models. [Choosing a Model](./choosing-a-model.md) helps you pick one for your language and hardware.
+The **Local** and **Local Streaming** tabs download and activate offline models. [Choosing a Model](./choosing-a-model.md) helps you pick one for your language and hardware, and [Streaming Transcription](./streaming.md) covers live and background streaming models.
 
 **Dictating in Swedish or Danish?** [Klang Pianissimo](/guide/pianissimo) offers language-specific local Parakeet models: `parakeet/pianissimo-sv` and `parakeet/pianissimo-da`. Each is a 706 MiB download. Follow that guide for the required language setting and CLI compatibility before selecting one.
 
@@ -72,7 +72,7 @@ ostt -o notes.txt    # Write to file
 
 ## Use a Global Hotkey
 
-On Omarchy 4.5 or later, the [dictation plugin](./platforms/omarchy-dictation.md) makes OSTT the program behind Omarchy's own dictation keys, with no popup. On Omarchy 4, the installer also binds `ALT+SPACE` to clipboard dictation in the popup. Elsewhere, bind this command in your desktop environment or in macOS Shortcuts.app:
+On Omarchy 4.5 or later, the [Omarchy dictation plugin](./plugins/omarchy.md) makes OSTT the engine behind Omarchy's own dictation keys with no popup (see [Dictation Plugins](./plugins.md) for desktop integrations). On Omarchy 4, the installer also binds `ALT+SPACE` to clipboard dictation in the popup. Elsewhere, bind this command in your desktop environment or in macOS Shortcuts.app:
 
 ```bash
 ostt launch --paste
@@ -82,7 +82,7 @@ The first hotkey press opens a popup terminal and starts recording. Pressing the
 
 With `--paste`, the popup closes and OSTT pastes the transcript into the app that regains focus. Use `ostt launch -c` instead to copy it and paste yourself.
 
-See the setup guide for [macOS](./platforms/macos.md), [Omarchy dictation](./platforms/omarchy-dictation.md), [Omarchy/Hyprland](./platforms/hyprland.md), [GNOME](./platforms/gnome.md), or [KDE Plasma](./platforms/kde.md) for hotkey setup and for changing the paste shortcut when an app needs a different one.
+See the setup guide for [macOS](./platforms/macos.md), [Omarchy dictation plugin](./plugins/omarchy.md), [Omarchy/Hyprland](./platforms/hyprland.md), [GNOME](./platforms/gnome.md), or [KDE Plasma](./platforms/kde.md) for hotkey setup and for changing the paste shortcut when an app needs a different one.
 
 ## Process the Result
 

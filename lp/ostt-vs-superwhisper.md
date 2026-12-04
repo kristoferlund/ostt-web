@@ -121,7 +121,7 @@ import SiteHeader from '../.vitepress/theme/components/SiteHeader.vue'
     </button>
     <div class="landing-actions">
       <a href="/guide/getting-started">Read the docs</a>
-      <a href="/guide/platforms/omarchy-dictation">Omarchy setup</a>
+      <a href="/guide/plugins/omarchy">Omarchy setup</a>
     </div>
   </section>
 

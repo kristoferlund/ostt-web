@@ -138,6 +138,7 @@ export default defineConfig({
       { text: 'Start', link: '/guide/getting-started' },
       { text: 'Why OSTT?', link: '/guide/why-ostt' },
       { text: 'Models', link: '/guide/choosing-a-model' },
+      { text: 'Plugins', link: '/guide/plugins' },
       { text: 'Processing', link: '/guide/processing' },
     ],
     sidebar: [
@@ -164,6 +165,7 @@ export default defineConfig({
         items: [
           { text: 'Choosing a Model', link: '/guide/choosing-a-model' },
           { text: 'Local Models', link: '/guide/local-models' },
+          { text: 'Streaming Transcription', link: '/guide/streaming' },
           { text: 'Pianissimo: Swedish & Danish', link: '/guide/pianissimo' },
           { text: 'GPU Acceleration', link: '/guide/gpu-acceleration' },
           { text: 'Daemon Mode', link: '/guide/daemon' },
@@ -172,10 +174,16 @@ export default defineConfig({
         ]
       },
       {
+        text: 'Dictation Plugins',
+        items: [
+          { text: 'Overview', link: '/guide/plugins' },
+          { text: 'Omarchy Dictation', link: '/guide/plugins/omarchy' }
+        ]
+      },
+      {
         text: 'Platform Setup',
         items: [
           { text: 'macOS', link: '/guide/platforms/macos' },
-          { text: 'Omarchy Dictation', link: '/guide/platforms/omarchy-dictation' },
           { text: 'Omarchy / Hyprland', link: '/guide/platforms/hyprland' },
           { text: 'GNOME', link: '/guide/platforms/gnome' },
           { text: 'KDE Plasma', link: '/guide/platforms/kde' }
