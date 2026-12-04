@@ -59,8 +59,8 @@ const agents = [
 
 const facts = [
   {
-    title: 'Local and fast',
-    text: 'Parakeet and Whisper on your CPU or GPU, kept loaded so dictation starts the moment you speak.',
+    title: 'Local and streaming',
+    text: 'Parakeet, Whisper, Moonshine, and Voxtral on your CPU or GPU — batch or live/background streaming, kept loaded so dictation starts at once.',
     // a chip
     icon: ['M7 7h10v10H7z', 'M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4', 'M10.5 10.5h3v3h-3z']
   },
@@ -418,7 +418,7 @@ onBeforeUnmount(() => Object.keys(timelines).forEach(stop))
     </section>
 
     <nav ref="end" class="explore" aria-label="Learn more">
-      <a class="primary" href="/guide/platforms/omarchy-dictation">Setup guide <span aria-hidden="true">→</span></a>
+      <a class="primary" href="/guide/plugins/omarchy">Setup guide <span aria-hidden="true">→</span></a>
       <a href="/guide/processing">Processing actions <span aria-hidden="true">→</span></a>
       <a href="https://github.com/kristoferlund/ostt-omarchy-dictate">GitHub <span aria-hidden="true">↗</span></a>
     </nav>

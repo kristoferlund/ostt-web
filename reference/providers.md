@@ -4,7 +4,7 @@ description: Supported OSTT transcription providers, cloud models, local models,
 
 # Providers and Models
 
-OSTT can use local Parakeet and Whisper models or cloud providers. Run `ostt model` to choose the active model. Run `ostt auth login` first when you want to use a cloud provider.
+OSTT can use local Parakeet, Whisper, Moonshine, and Voxtral models (batch and [streaming](/guide/streaming)) or cloud providers. Run `ostt model` to choose the active model. Run `ostt auth login` first when you want to use a cloud provider.
 
 Transcription request params are configured under `[provider.params]` or `[provider."model".params]`, or passed per invocation with `--param key=value`. Use `ostt model params PROVIDER/MODEL` to list supported params for a local or cloud model. Params under `[provider.params]` apply to every model of that provider, so each one must be supported by the model you select; put model-specific params under `[provider."model".params]`.
 
@@ -18,7 +18,7 @@ Local models run on your machine and do not require an API key. Open the local m
 ostt model
 ```
 
-Choose **Local models** to download curated models, activate downloaded models, delete model files, inspect metadata, or add a custom Hugging Face/direct model URL.
+Use the **Local** and **Local Streaming** tabs to download curated models, activate downloaded models, start or stop the daemon, delete model files, inspect metadata, or add a custom Hugging Face/direct model URL.
 
 The curated model list is maintained in the [kristoferlund/ostt-models](https://github.com/kristoferlund/ostt-models) repository. Open a pull request there to suggest a model for inclusion in the default list shown to all users.
 
@@ -26,10 +26,12 @@ Local transcription has full GPU support through Metal on macOS and CUDA or Vulk
 
 | Provider | Models | Params |
 | --- | --- | --- |
-| `parakeet` | `parakeet/pianissimo-sv` (Swedish), `parakeet/pianissimo-da` (Danish), `parakeet/parakeet-ultra`, `parakeet/parakeet-tdt-0.6b-v3`, `parakeet/parakeet-tdt-0.6b-v2`, `parakeet/parakeet-tdt_ctc-110m` | `language` (OSTT 0.0.35+); Pianissimo requires `sv` or `da` |
-| `whisper` | `whisper/turbo`, `whisper/large-v3`, regional KB-Whisper and NB-Whisper models, and more | `language`, `no_context`, `temperature`, `no_speech_thold`, `prompt` |
+| `parakeet` | Batch: `parakeet/parakeet-ultra`, `parakeet/parakeet-tdt-0.6b-v3`, `parakeet/parakeet-tdt-0.6b-v2`, `parakeet/parakeet-tdt_ctc-110m`, `parakeet/pianissimo-sv` (Swedish), `parakeet/pianissimo-da` (Danish)<br>Streaming: `parakeet/nemotron-3.5-asr-streaming-0.6b`, `parakeet/nemotron-labs-unified-asr-0.6b`, `parakeet/nemotron-speech-streaming-en-0.6b` | `language` (OSTT 0.0.35+); Pianissimo requires `sv` or `da` |
+| `whisper` | `whisper/turbo`, `whisper/large-v3`, `distil-large-v3.5`, regional KB-Whisper, NB-Whisper, and Finnish Whisper models, and more | `language`, `no_context`, `temperature`, `no_speech_thold`, `prompt` |
+| `moonshine` | Streaming (English): `moonshine/moonshine-streaming-tiny`, `moonshine/moonshine-streaming-small`, `moonshine/moonshine-streaming-medium` | None |
+| `voxtral` | Streaming (13 languages): `voxtral/voxtral-mini-4b-realtime-q4`, `voxtral/voxtral-mini-4b-realtime-q8` | None |
 
-Local models need 16 kHz mono 16-bit WAV. OSTT records in that format automatically when a local model is active; files you pass to `ostt transcribe` must already be in it. See [Local Models](../guide/local-models.md#audio-format).
+Local models run on 16 kHz mono 16-bit PCM. OSTT records in that format automatically when a local model is active and converts non-WAV files automatically for `ostt transcribe`. See [Local Models](../guide/local-models.md#audio-format) and [Streaming Transcription](../guide/streaming.md).
 
 Local params use the same provider/model format as cloud providers, for example `[whisper.turbo.params]`, `[parakeet.pianissimo-sv.params]`, or `--param language=sv`. See [Local Models](/guide/local-models) for parameter descriptions and [Klang Pianissimo](/guide/pianissimo) for Swedish and Danish setup, CLI compatibility, and links to Klang's model pages and Hugging Face releases.
 

@@ -86,7 +86,7 @@ Audio format for recordings sent to cloud providers. All audio is saved as mono 
 | `"flac -ar 16000"` | Lossless | ~20 MB/hour | Lossless, no quality loss |
 | `"pcm_s16le -ar 16000"` | Uncompressed | Largest | Used automatically for local models |
 
-Local Whisper and Parakeet models record as `pcm_s16le -ar 16000` automatically, so `[audio].output_format` only affects cloud providers. To override the format for one provider or model, set `output_format` under `[provider]` or `[provider."model"]`. A model setting wins over a provider setting, which wins over `[audio]`.
+Local Parakeet, Whisper, Moonshine, and Voxtral models record as `pcm_s16le -ar 16000` automatically, so `[audio].output_format` only affects cloud providers. To override the format for one provider or model, set `output_format` under `[provider]` or `[provider."model"]`. A model setting wins over a provider setting, which wins over `[audio]`.
 
 ### visualization
 
