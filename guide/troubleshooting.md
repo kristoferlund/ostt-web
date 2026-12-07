@@ -81,7 +81,7 @@ RUST_LOG=debug ostt record
 
 When recording from a popup, OSTT shows setup, microphone, model, API key, local model file, and ffmpeg errors inside the popup. Use the message shown there first; it usually includes the next command to run.
 
-If the message mentions ffmpeg, install ffmpeg with your system package manager, then run `ostt record` again.
+If the message mentions ffmpeg, your `output_format` names a codec only ffmpeg encodes, or an audio file is in a format only ffmpeg reads, such as AMR or WMA. Install ffmpeg with your system package manager, or switch to a format OSTT handles itself (see [output_format](./configuration#output-format)).
 
 ## Clipboard Does Not Work
 

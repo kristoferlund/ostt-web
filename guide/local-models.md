@@ -144,14 +144,15 @@ Saved [keywords](./commands#keyword) are passed to local Whisper models as a glo
 
 ## Audio Format
 
-Local models need WAV audio in signed 16-bit PCM, 16 kHz, mono. When the active model is local, OSTT records in that format automatically, so `[audio].output_format` can stay on the cloud-friendly MP3 default. To override the local format, set `output_format` under `[whisper]` or `[parakeet]`.
+Local models need WAV audio in signed 16-bit PCM, 16 kHz, mono. When the active model is local, OSTT records in that format automatically, so `[audio].output_format` can stay on the cloud-friendly Ogg Opus default. To override the local format, set `output_format` under `[whisper]` or `[parakeet]`.
 
-Other audio is not converted. Recordings made while a cloud model was active are MP3, so `ostt retry -m whisper/turbo` on one of them fails, and `ostt transcribe` needs a compatible WAV file. Convert a file with ffmpeg first:
+`ostt transcribe` converts other audio for a local model itself: MP3, FLAC, Ogg, Opus, M4A/AAC and the other formats listed under [output_format](./configuration#output-format). Formats OSTT does not read itself, such as AMR or WMA, are converted with ffmpeg when it is installed.
 
 ```bash
-ffmpeg -i meeting.mp3 -ac 1 -ar 16000 -c:a pcm_s16le meeting.wav
-ostt transcribe meeting.wav
+ostt transcribe meeting.mp3 -m whisper/turbo
 ```
+
+`ostt retry` does not convert. Recordings made while a cloud model was active are Ogg Opus, so `ostt retry -m whisper/turbo` on one of them fails; run `ostt transcribe` on the recording file instead.
 
 ## Custom Models
 

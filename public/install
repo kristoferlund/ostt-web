@@ -993,10 +993,6 @@ missing_deps() {
   local session="$2"
   local deps=()
 
-  if ! has ffmpeg; then
-    deps+=("ffmpeg")
-  fi
-
   if [ "$os" = "linux" ]; then
     case "$session" in
     wayland)

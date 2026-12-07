@@ -72,11 +72,10 @@ ostt -m parakeet/pianissimo-da --param language=da --paste
 
 ### Transcribe an Existing File
 
-Local models require signed 16-bit PCM WAV at 16 kHz, mono. OSTT records in that format automatically with a local model selected. Convert other files first:
+OSTT converts MP3, M4A, Ogg, FLAC and other common formats for local models itself:
 
 ```bash
-ffmpeg -i interview.mp3 -ac 1 -ar 16000 -c:a pcm_s16le interview.wav
-ostt transcribe interview.wav -m parakeet/pianissimo-sv --param language=sv -o interview.txt
+ostt transcribe interview.mp3 -m parakeet/pianissimo-sv --param language=sv -o interview.txt
 ```
 
 For Danish, use `-m parakeet/pianissimo-da --param language=da`. See [Local Models: Audio Format](/guide/local-models#audio-format).

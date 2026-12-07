@@ -18,7 +18,7 @@ The [OSTT dictation plugin](/guide/platforms/omarchy-dictation) installs OSTT fo
 curl -fsSL https://ostt.ai/install | bash
 ```
 
-Use this unless you specifically prefer a platform package manager. It detects your platform, installs missing runtime dependencies (ffmpeg, clipboard tools) where supported, selects the right CPU/GPU build, downloads the latest release, verifies its checksum, and installs the `ostt` CLI. On Omarchy 4, it also configures `ALT+SPACE` for clipboard dictation, `ALT+SHIFT+SPACE` for spoken prompts to the default agent, and the floating OSTT popup. In most cases you do not need to install dependencies or desktop integration manually.
+Use this unless you specifically prefer a platform package manager. It detects your platform, installs missing clipboard tools where supported, selects the right CPU/GPU build, downloads the latest release, verifies its checksum, and installs the `ostt` CLI. On Omarchy 4, it also configures `ALT+SPACE` for clipboard dictation, `ALT+SHIFT+SPACE` for spoken prompts to the default agent, and the floating OSTT popup. In most cases you do not need to install dependencies or desktop integration manually.
 
 The installer runs non-interactively. If no transcription model is active when it finishes, it offers to download one (see [First Run](#first-run)).
 
@@ -47,7 +47,7 @@ curl -fsSL https://ostt.ai/install | bash -s -- --no-gpu --no-modify-path
 | Option | Description |
 | --- | --- |
 | `-i`, `--interactive` | Ask for confirmation before installing. |
-| `--no-deps` | Do not install system dependencies (ffmpeg, clipboard tools). |
+| `--no-deps` | Do not install system dependencies (clipboard tools). |
 | `--gpu MODE` | Force a build instead of detecting one: `auto` (default), `cuda` (CUDA 12), `cuda13` (CUDA 13), `vulkan`, or `cpu`. Linux x86_64 only. |
 | `--no-gpu` | Install the CPU build even if GPU support is detected. |
 | `--no-modify-path` | Do not add the install directory to your shell profile. |
@@ -205,15 +205,16 @@ Building needs a Rust toolchain, a C/C++ compiler and CMake, plus the ALSA and O
 
 | Dependency | Purpose | Required |
 | --- | --- | --- |
-| `ffmpeg` | Audio format conversion before transcription | Yes |
 | `wl-clipboard` | Clipboard support on Linux Wayland | Recommended |
 | `xclip` | Clipboard support on Linux X11 | Recommended |
 | `mpv` | Best audio playback for `ostt replay` | Optional |
+| `ffmpeg` | Audio formats OSTT does not read or write itself, such as AMR, WMA and MP3 recordings | Optional |
+
+OSTT reads and writes common audio formats itself (WAV, MP3, FLAC, Ogg, Opus, M4A/AAC and more), so ffmpeg is not needed. See [Audio formats](./configuration#output-format).
 
 ### macOS
 
 ```bash
-brew install ffmpeg       # ffmpeg
 # pbcopy is built-in for clipboard
 brew install mpv          # Optional: better audio playback
 ```
@@ -221,28 +222,28 @@ brew install mpv          # Optional: better audio playback
 ### Debian / Ubuntu
 
 ```bash
-sudo apt install ffmpeg wl-clipboard   # Wayland
+sudo apt install wl-clipboard   # Wayland
 # OR
-sudo apt install ffmpeg xclip          # X11
-sudo apt install mpv                   # Optional: better audio playback
+sudo apt install xclip          # X11
+sudo apt install mpv            # Optional: better audio playback
 ```
 
 ### Arch / Omarchy
 
 ```bash
-sudo pacman -S ffmpeg wl-clipboard     # Wayland
+sudo pacman -S wl-clipboard     # Wayland
 # OR
-sudo pacman -S ffmpeg xclip            # X11
-sudo pacman -S mpv                     # Optional: better audio playback
+sudo pacman -S xclip            # X11
+sudo pacman -S mpv              # Optional: better audio playback
 ```
 
 ### Fedora
 
 ```bash
-sudo dnf install ffmpeg wl-clipboard   # Wayland
+sudo dnf install wl-clipboard   # Wayland
 # OR
-sudo dnf install ffmpeg xclip          # X11
-sudo dnf install mpv                   # Optional: better audio playback
+sudo dnf install xclip          # X11
+sudo dnf install mpv            # Optional: better audio playback
 ```
 
 Native package managers (Homebrew, AUR, .deb, .rpm) declare these dependencies and install most of them automatically.

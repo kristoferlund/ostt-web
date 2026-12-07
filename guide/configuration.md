@@ -76,15 +76,21 @@ In auto mode the footer turns red when the signal is within 3 dB of full scale.
 
 ### output_format
 
-Audio format for recordings sent to cloud providers. All audio is saved as mono with ffmpeg handling resampling and compression. Format: `"codec [ffmpeg_options]"`.
+Audio format for recordings sent to cloud providers. Recordings are mono. Format: `"codec [options]"`, written like ffmpeg options.
+
+OSTT encodes these itself, without ffmpeg:
 
 | Format string | Bitrate | Size | Use case |
 | --- | --- | --- | --- |
-| `"mp3 -ab 16k -ar 12000"` | 16 kbps | ~1.8 MB/hour | Whisper API optimal (default) |
-| `"libopus -ab 32k -ar 16000"` | 32 kbps | ~3.6 MB/hour | Better quality, smaller than AAC |
-| `"aac -ab 32k -ar 16000"` | 32 kbps | ~3.6 MB/hour | Good quality, wide support |
-| `"flac -ar 16000"` | Lossless | ~20 MB/hour | Lossless, no quality loss |
-| `"pcm_s16le -ar 16000"` | Uncompressed | Largest | Used automatically for local models |
+| `"libopus -b:a 24k -ar 16000"` | 24 kbps | ~11 MB/hour | Ogg Opus, good speech quality (default) |
+| `"flac -ar 16000"` | Lossless | About half of WAV | Lossless |
+| `"pcm_s16le -ar 16000"` | Uncompressed | ~115 MB/hour | WAV, used automatically for local models |
+
+Supported options are `-ar` (sample rate), `-b:a` or `-ab` (bitrate, for Opus) and `-ac 1`. Opus encodes at 8, 12, 16, 24 or 48 kHz; another `-ar` is rounded up to the next of these.
+
+With ffmpeg installed, any other ffmpeg codec and options work too, for example `"mp3 -ab 16k -ar 12000"` (the default before 0.0.38) or `"aac -ab 32k -ar 16000"`. Without ffmpeg, OSTT records Ogg Opus in place of a codec it cannot encode and logs a warning.
+
+OSTT also reads audio files itself: WAV, AIFF, CAF, MP3, MP2, FLAC, Ogg Vorbis, Opus (`.ogg`, `.opus`, WebM), M4A/MP4/MOV with AAC or ALAC, Matroska and ADTS AAC. ffmpeg, when installed, adds other formats such as AMR, WMA and Speex.
 
 Local Whisper and Parakeet models record as `pcm_s16le -ar 16000` automatically, so `[audio].output_format` only affects cloud providers. To override the format for one provider or model, set `output_format` under `[provider]` or `[provider."model"]`. A model setting wins over a provider setting, which wins over `[audio]`.
 
