@@ -4,7 +4,7 @@ description: "Complete reference for all OSTT CLI commands and output modes: rec
 
 # Commands
 
-If no command is specified, `record` is used by default. Record flags (`-c`, `--paste`, `-o`, `-p`, `-m`, `--param`) can be used without explicitly typing `record`.
+If no command is specified, `record` is used by default. Record flags (`-c`, `--paste`, `-o`, `-p`, `-m`, `--format`, `--param`) can be used without explicitly typing `record`.
 
 ## Default: Record
 
@@ -32,6 +32,7 @@ Alias: `ostt r`.
 | `-p [ACTION]` / `--process [ACTION]` | Enable processing. Optionally specify action ID to skip picker. |
 | `--attach FILE` | Send an image to the processing action too (needs `-p`) |
 | `-m PROVIDER/MODEL` / `--model PROVIDER/MODEL` | Override transcription model for this run. |
+| `--format text\|json` | Output format (`text` by default). With `json`, prints structured transcript metadata and emits errors as JSON on stderr. |
 | `--param KEY=VALUE` | Override one supported transcription param for this run. Repeat for multiple params. |
 
 ### Recording Controls
@@ -66,22 +67,33 @@ Alias: `ostt l`.
 
 ## Transcribe
 
-Transcribe pre-recorded audio files using the configured provider/model.
+Transcribe a pre-recorded audio file, or pass `-` to read audio from stdin, using the configured provider/model.
 
 ```bash
-ostt transcribe recording.ogg              # Transcribe to stdout
-ostt transcribe voice-memo.mp3 -c          # Transcribe and copy to clipboard
-ostt transcribe voice-memo.mp3 --paste     # Transcribe and paste into focused app
+ostt transcribe recording.ogg                   # Transcribe to stdout
+ostt transcribe voice-memo.mp3 -c               # Transcribe and copy to clipboard
+ostt transcribe voice-memo.mp3 --paste          # Transcribe and paste into focused app
 ostt transcribe meeting.wav -o transcript.txt   # Transcribe to file
-ostt transcribe audio.ogg -p clean -c      # Transcribe, process, copy
-ostt transcribe audio.ogg -m openai/whisper-1 # Override model for this run
-ostt transcribe audio.ogg -m deepgram/nova-3 --param diarize=true
-ostt transcribe audio.ogg | grep keyword   # Pipe to other commands
+ostt transcribe audio.ogg -p clean -c           # Transcribe, process, copy
+ostt transcribe audio.ogg -m openai/whisper-1   # Override model for this run
+ostt transcribe audio.ogg --format json         # Output structured JSON
+ostt transcribe - < recording.wav               # Read encoded audio from stdin
+ostt transcribe - --input-format s16le --sample-rate 16000 < raw.pcm
+ostt transcribe - --stream --format jsonl < raw.pcm  # Stream partial & final JSONL
 ```
 
 ### Flags
 
-Same as record: `-c`, `--paste`, `-o`, `-p`, `--attach`, `-m`, `--param`.
+Same as record (`-c`, `--paste`, `-o`, `-p`, `--attach`, `-m`, `--param`), plus:
+
+| Flag | Description |
+| --- | --- |
+| `--input-format s16le` | Treat input as raw signed 16-bit little-endian mono PCM (omit for WAV/MP3/OGG containers) |
+| `--sample-rate HZ` | Sample rate in Hz for raw PCM input (default `16000`) |
+| `--stream` | Stream partial and final results incrementally from 16 kHz mono `s16le` PCM on stdin (requires a [streaming local model](./streaming.md)) |
+| `--format text\|json\|jsonl` | Output format (`jsonl` requires `--stream`) |
+
+See [Streaming Transcription](./streaming.md) for the JSONL event schema and live audio piping examples.
 
 Alias: `ostt t`.
 
@@ -112,6 +124,7 @@ Recording indexes are 1-based, with `1` being the most recent.
 | `-p [ACTION]` / `--process [ACTION]` | Enable processing |
 | `--attach FILE` | Send an image to the processing action too (needs `-p`) |
 | `-m PROVIDER/MODEL` / `--model PROVIDER/MODEL` | Override transcription model for this run |
+| `--format text\|json` | Output format (`text` by default) |
 | `--param KEY=VALUE` | Override one supported transcription param for this run. Repeat for multiple params. |
 
 ## Replay
@@ -137,6 +150,7 @@ ostt process clean              # Process most recent with "clean" action
 ostt process 3                  # Process #3, show picker
 ostt process 3 clean -c         # Process #3 with "clean", copy to clipboard
 ostt process 3 clean --paste    # Process #3 with "clean", paste into focused app
+ostt process - clean            # Process text read from stdin with "clean"
 ostt process list               # List configured actions
 ostt process list --format json # List configured actions as JSON
 ```
@@ -147,7 +161,7 @@ Alias: `ostt p`.
 
 | Flag | Description |
 | --- | --- |
-| `N` | History index (1 = most recent) |
+| `N` or `-` | History index (`1` = most recent), or `-` to read text from stdin (requires `ACTION`) |
 | `ACTION` | Action ID to run directly, skip picker |
 | `list` | List all configured actions |
 | `-c` / `--clipboard` | Copy result to clipboard |
@@ -188,21 +202,26 @@ Alias: `ostt a`.
 Choose and manage the active transcription model.
 
 ```bash
-ostt model                              # Interactive model picker
-ostt model list                         # List available models
-ostt model list --provider openai       # Filter by provider
-ostt model list --installed             # Show downloaded local models
-ostt model current                      # Show active model
-ostt model params                       # List params for active model
+ostt model                                         # Interactive picker (Local, Local Streaming, Cloud)
+ostt model list                                    # List available models
+ostt model list --provider openai                  # Filter by provider
+ostt model list --installed                        # Show downloaded local models
+ostt model list --format json                      # Full model catalog as JSON (includes streaming flag)
+ostt model current                                 # Show active model
+ostt model current --format json                   # Active model + streaming flag as JSON
+ostt model params                                  # List params for active model
 ostt model params openai/gpt-4o-transcribe --format json
-ostt model select deepgram/nova-3       # Select active cloud model
-ostt model select http/cohere-transcribe # Select configured HTTP engine
-ostt model local download turbo         # Download local model
-ostt model local download whisper/turbo # Download local model by full ID
-ostt model local remove turbo           # Remove local model
+ostt model select deepgram/nova-3                  # Select active cloud model
+ostt model select http/cohere-transcribe           # Select configured HTTP engine
+ostt model local download turbo                    # Download local model
+ostt model local download nemotron-3.5-asr-streaming-0.6b --format jsonl
+ostt model local remove turbo                      # Remove local model
+ostt model local remove whisper/turbo              # Same, checking the provider
 ```
 
-The model picker lets you choose between cloud, built-in local, and configured external providers. Cloud models are shown for providers with saved credentials. Local models can be downloaded, activated, deleted, inspected, or added from a custom Hugging Face/direct model URL. Configured `command/*` and `http/*` external profiles are selectable too.
+The model picker is organized into **Local**, **Local Streaming**, and **Cloud** tabs. Cloud models appear for providers with saved credentials. Local and streaming models can be downloaded, activated (with a prompt to start the daemon for streaming models), deleted, inspected, or added from a custom Hugging Face/direct model URL. Configured `command/*` and `http/*` external profiles are selectable too.
+
+`ostt model local download` accepts `--format jsonl` to emit machine-readable progress, verification, and completion events for GUI/plugin installers.
 
 `ostt model params [PROVIDER/MODEL]` lists supported `--param` keys for a model. If no model is passed, it uses the active model. It supports the same list formatting flag as other list commands: `--format table|json`.
 
@@ -233,7 +252,7 @@ See [Local Models](./local-models.md) for offline model setup.
 
 ## Daemon
 
-Keep the active local model (Whisper or Parakeet) loaded in memory so transcriptions start without loading the model each time.
+Keep the active local model (Whisper, Parakeet, Moonshine, or Voxtral) loaded in memory so batch and streaming transcriptions start without loading the model each time.
 
 ```bash
 ostt daemon start      # Start the daemon for the active local model
@@ -306,6 +325,12 @@ ostt --paste -o notes.txt # error: choose one output mode
 ```
 
 Paste uses the clipboard as transport and sends the configured paste shortcut. See [Paste Output](./configuration#paste-output) for `[output.paste]` settings, default shortcuts, and the Linux and macOS requirements.
+
+Integrations can also paste arbitrary text read from stdin directly with `ostt paste`:
+
+```bash
+printf 'Hello world' | ostt paste
+```
 
 ## Config
 
@@ -388,6 +413,24 @@ ostt -h               # Quick help
 | `0` | Success |
 | `1` | General error |
 | `2` | Usage error (invalid arguments) |
+| `3` | Processing action failed (raw transcription was still delivered as fallback) |
+
+When `--format json` or `--format jsonl` is passed, errors are printed to stderr as a single JSON object (`{"error": {"kind": "...", "message": "...", "causes": [...]}}`). `kind` is one of `no_model_selected`, `model_not_found`, `model_not_downloaded`, `missing_api_key`, `audio_file_not_found`, `audio_device`, `provider_error`, `process_failed`, `streaming_not_supported`, `daemon_busy`, `invalid_arguments` or `other`. Without `--format json`, errors stay plain text.
+
+## JSON Output
+
+`ostt transcribe`, `ostt retry` and `ostt record` with `--format json` print one JSON object on stdout:
+
+| Field | Meaning |
+| --- | --- |
+| `text` | The delivered text, after replace rules and any processing action |
+| `raw_text` | The transcript after replace rules, before processing |
+| `model`, `provider`, `model_id` | The model that transcribed |
+| `history_id` | The history entry, or `null` if it could not be saved |
+| `process` | `null` when no action ran, or `{action, status, error}` with `status` `"ok"` or `"failed"` |
+| `timing` | `{transcription_ms, process_ms}` |
+
+With `-c`, `--paste` or `-o`, the text is still delivered there and the JSON is printed on stdout. When a processing action fails, `text` equals `raw_text`, `process.status` is `"failed"` and OSTT exits with `3`. `--format json` with `-p` but no action (the interactive picker) exits with `2`. `ostt record --format json` prints the JSON after the recording screen closes, and prints nothing (exit `0`) when the recording is cancelled or too short to save.
 
 ## Command Aliases
 

@@ -2,5 +2,6 @@
 /index.html / 301
 /*.html /:splat 301
 
-# Retired pages.
+# Moved / retired pages.
 /guide/platforms /guide/getting-started#use-a-global-hotkey 301
+/guide/platforms/omarchy-dictation /guide/plugins/omarchy 301

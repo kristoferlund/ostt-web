@@ -142,7 +142,7 @@ terminal = "ghostty"
 
 On GNOME Wayland, the compositor controls window placement so the `x` and `y` popup positions are ignored. The popup size (`width`, `height`) still works.
 
-On macOS, Terminal.app is not supported; see [Terminal Auto-Detection](./configuration#terminal-auto-detection).
+On macOS, the popup does not open in Terminal.app; see [Terminal Auto-Detection](./configuration#terminal-auto-detection).
 
 On Linux, install `notify-send` if you want desktop notifications when a popup launch fails before the terminal window opens.
 

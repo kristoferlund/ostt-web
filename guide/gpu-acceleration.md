@@ -4,7 +4,7 @@ description: Enable GPU-accelerated local transcription with Metal on macOS, CUD
 
 # GPU Acceleration
 
-Local transcription with Parakeet and Whisper models can run on your GPU. OSTT supports Metal on macOS, CUDA on NVIDIA Linux hardware, and Vulkan on AMD and Intel Linux hardware.
+Local transcription with Parakeet, Whisper, Moonshine, and Voxtral models (batch and streaming) can run on your GPU. OSTT supports Metal on macOS, CUDA on NVIDIA Linux hardware, and Vulkan on AMD and Intel Linux hardware.
 
 GPU acceleration only applies to local models. It has no effect on cloud providers.
 

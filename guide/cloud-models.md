@@ -48,7 +48,7 @@ Each provider page lists its models and params. [Providers and Models](/referenc
 
 ## Compare With a Local Model
 
-Recordings made with a cloud model active are MP3 by default, which local models cannot read. To compare a cloud model with a local one on the same audio, record with the local model active and retry with the cloud model:
+Recordings made with a cloud model active are Ogg Opus by default, which `ostt retry` cannot send to a local model. To compare a cloud model with a local one on the same audio, record with the local model active and retry with the cloud model:
 
 ```bash
 ostt -o local.txt

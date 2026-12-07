@@ -51,4 +51,4 @@ ostt model params deepinfra/openai/whisper-large-v3-turbo --format json
 
 ## Audio Formats
 
-DeepInfra's speech API documents direct upload support for `mp3` and `wav`. Responses include a top-level `text` field and segment timestamps; OSTT returns the transcript text.
+DeepInfra's speech API documents direct upload support for `mp3` and `wav`. OSTT records Ogg Opus by default, which is not on that list; if DeepInfra rejects a recording, set `output_format = "pcm_s16le -ar 16000"` under `[deepinfra]`, or an MP3 format if ffmpeg is installed (see [output_format](/guide/configuration#output-format)). Responses include a top-level `text` field and segment timestamps; OSTT returns the transcript text.
