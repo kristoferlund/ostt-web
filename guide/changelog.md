@@ -6,6 +6,12 @@ description: Release notes and notable changes for OSTT.
 
 ## [Unreleased]
 
+## 0.0.40 - 2026-12-07
+
+### Added
+
+- Cohere Transcribe 2 and Nano run locally with transcribe.cpp 0.6.0. Both detect 14 languages and accept `--param transcript_style=clean` or `verbatim` for batch transcription.
+
 ## 0.0.39 - 2026-12-07
 
 ### Security
