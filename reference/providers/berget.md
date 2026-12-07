@@ -36,7 +36,7 @@ ostt record -m berget/klang/pianissimo -c
 ostt model params berget/klang/pianissimo
 ```
 
-OSTT waits until recording stops, converts the saved audio with ffmpeg to 24 kHz mono PCM16, sends it in chunks to `wss://api.berget.ai/v1/realtime?intent=transcription`, and commits one turn. It returns only the final transcript. **Microphone audio is not sent during recording, and partial transcripts are not displayed.** Berget documents this file-over-WebSocket workflow; Pianissimo is not sent to the Whisper `/v1/audio/transcriptions` endpoint.
+OSTT waits until recording stops, converts the saved audio to 24 kHz mono PCM16, sends it in chunks to `wss://api.berget.ai/v1/realtime?intent=transcription`, and commits one turn. It returns only the final transcript. **Microphone audio is not sent during recording, and partial transcripts are not displayed.** Berget documents this file-over-WebSocket workflow; Pianissimo is not sent to the Whisper `/v1/audio/transcriptions` endpoint.
 
 ```toml
 [berget."klang/pianissimo".params]
@@ -53,7 +53,7 @@ For example, use `--param chunk_seconds=2` to change the server segmentation. Th
 
 Berget states that Pianissimo ignores prompts, temperature, and keywords. OSTT does not send saved `ostt keyword` terms to this model. Unsupported params, including `hotwords`, `prompt`, `temperature`, alignment, diarization, and response-format options, are ignored with a log warning in `[berget."klang/pianissimo".params]` and rejected in `[berget.params]` or `--param`. Keep Whisper-specific settings under `[berget."KBLab/kb-whisper-large".params]` or another Whisper model's section, rather than `[berget.params]`, because provider-wide settings also apply to Pianissimo.
 
-Requires a Berget API key, network access to the WebSocket endpoint, and ffmpeg. This is cloud transcription, not local inference. Connection errors, server errors, and a connection closing before a final transcript are reported as failures rather than returning partial text.
+Requires a Berget API key and network access to the WebSocket endpoint. OSTT decodes the recording itself; ffmpeg is needed only for formats it does not read, such as AMR or WMA. This is cloud transcription, not local inference. Connection errors, server errors, and a connection closing before a final transcript are reported as failures rather than returning partial text.
 
 ## Whisper params
 
@@ -93,4 +93,4 @@ Whisper uploads use a MIME type selected from the file extension. Timestamp gran
 
 ## Whisper file-upload limits
 
-Berget documents supported upload formats `mp3`, `mp4`, `mpeg`, `mpga`, `m4a`, `wav`, and `webm`, with a maximum file size of 100 MB and a maximum processing time of 30 minutes per request. These limits describe the Whisper file-upload route, not Pianissimo's WebSocket transport. OSTT does not expose a `stream` param for either route.
+Berget documents supported upload formats `mp3`, `mp4`, `mpeg`, `mpga`, `m4a`, `wav`, and `webm`, with a maximum file size of 100 MB and a maximum processing time of 30 minutes per request. These limits describe the Whisper file-upload route, not Pianissimo's WebSocket transport. OSTT records Ogg Opus by default, which is not on Berget's list; if Berget rejects a recording, set `output_format = "flac -ar 16000"` or `"pcm_s16le -ar 16000"` under `[berget]` (see [output_format](/guide/configuration#output-format)). OSTT does not expose a `stream` param for either route.

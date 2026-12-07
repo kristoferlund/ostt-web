@@ -67,7 +67,7 @@ ostt retry -m whisper/turbo -o whisper.txt
 ostt retry -m deepgram/nova-3 -o deepgram.txt
 ```
 
-A recording made with a cloud model active is MP3 by default and cannot be retried locally. See [Audio Format](/guide/local-models#audio-format).
+A recording made with a cloud model active is Ogg Opus by default, which `ostt retry` cannot send to a local model; run `ostt transcribe` on the recording file instead. See [Audio Format](/guide/local-models#audio-format).
 
 Use this for real audio from your microphone, your accent, your room, and your vocabulary. That is more useful than a generic benchmark table.
 

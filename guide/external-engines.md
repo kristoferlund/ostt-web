@@ -133,14 +133,14 @@ Configured command and HTTP profiles also appear in `ostt model`, under **Custom
 
 ## Audio Format
 
-External engines can request their own recording format with `output_format`. This only applies when that profile is selected for recording. Without it, the profile records with `[audio].output_format` (MP3 by default). For example:
+External engines can request their own recording format with `output_format`. This only applies when that profile is selected for recording. Without it, the profile records with `[audio].output_format` (Ogg Opus by default). For example:
 
 ```toml
 [command.faster-whisper]
 output_format = "pcm_s16le -ar 16000"
 
 [http.remote-asr]
-output_format = "mp3 -ab 16k -ar 12000"
+output_format = "flac -ar 16000"
 ```
 
 For `ostt transcribe <FILE>` and `ostt retry`, OSTT sends the existing file as-is. If an engine is sensitive to format, record new audio with that engine selected or convert the file before transcribing.

@@ -76,7 +76,7 @@ Dictated text is saved to `ostt history`. If transcription fails, the recording 
 
 ## Streaming Dictation
 
-When you select a [local streaming model](/guide/streaming) (Nemotron, Moonshine Streaming, or Voxtral Realtime) in `ostt model`, the plugin automatically switches from record-then-transcribe to streaming mode. Running the [local daemon](/guide/daemon) is strongly recommended so streaming begins in under a millisecond with no model load delay.
+When you select a [local streaming model](/guide/streaming) (Nemotron, Moonshine Streaming, or Voxtral Realtime) in `ostt model`, the plugin automatically switches from record-then-transcribe to streaming mode. Running the [local daemon](/guide/daemon) is strongly recommended so streaming begins at once, without loading the model first.
 
 Streaming gives you two ways to dictate, controlled by the **Type while speaking** toggle in the bar widget's right-click card:
 

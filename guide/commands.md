@@ -216,6 +216,7 @@ ostt model select http/cohere-transcribe           # Select configured HTTP engi
 ostt model local download turbo                    # Download local model
 ostt model local download nemotron-3.5-asr-streaming-0.6b --format jsonl
 ostt model local remove turbo                      # Remove local model
+ostt model local remove whisper/turbo              # Same, checking the provider
 ```
 
 The model picker is organized into **Local**, **Local Streaming**, and **Cloud** tabs. Cloud models appear for providers with saved credentials. Local and streaming models can be downloaded, activated (with a prompt to start the daemon for streaming models), deleted, inspected, or added from a custom Hugging Face/direct model URL. Configured `command/*` and `http/*` external profiles are selectable too.
@@ -414,7 +415,22 @@ ostt -h               # Quick help
 | `2` | Usage error (invalid arguments) |
 | `3` | Processing action failed (raw transcription was still delivered as fallback) |
 
-When `--format json` or `--format jsonl` is passed, errors are printed to stderr as a single JSON object (`{"error": {"kind": "...", "message": "...", "causes": [...]}}`).
+When `--format json` or `--format jsonl` is passed, errors are printed to stderr as a single JSON object (`{"error": {"kind": "...", "message": "...", "causes": [...]}}`). `kind` is one of `no_model_selected`, `model_not_found`, `model_not_downloaded`, `missing_api_key`, `audio_file_not_found`, `audio_device`, `provider_error`, `process_failed`, `streaming_not_supported`, `daemon_busy`, `invalid_arguments` or `other`. Without `--format json`, errors stay plain text.
+
+## JSON Output
+
+`ostt transcribe`, `ostt retry` and `ostt record` with `--format json` print one JSON object on stdout:
+
+| Field | Meaning |
+| --- | --- |
+| `text` | The delivered text, after replace rules and any processing action |
+| `raw_text` | The transcript after replace rules, before processing |
+| `model`, `provider`, `model_id` | The model that transcribed |
+| `history_id` | The history entry, or `null` if it could not be saved |
+| `process` | `null` when no action ran, or `{action, status, error}` with `status` `"ok"` or `"failed"` |
+| `timing` | `{transcription_ms, process_ms}` |
+
+With `-c`, `--paste` or `-o`, the text is still delivered there and the JSON is printed on stdout. When a processing action fails, `text` equals `raw_text`, `process.status` is `"failed"` and OSTT exits with `3`. `--format json` with `-p` but no action (the interactive picker) exits with `2`. `ostt record --format json` prints the JSON after the recording screen closes, and prints nothing (exit `0`) when the recording is cancelled or too short to save.
 
 ## Command Aliases
 

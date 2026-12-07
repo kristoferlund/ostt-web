@@ -44,7 +44,7 @@ Custom local GGUF models added in `ostt model` are inspected automatically — i
 
 ## Run With Daemon Mode
 
-Streaming works best with the [local daemon](/guide/daemon) running. Without the daemon, every stream has to load the model from disk before transcribing the first chunk, adding seconds of startup latency. With the daemon running, streaming sessions open in under a millisecond.
+Streaming works best with the [local daemon](/guide/daemon) running. Without the daemon, every stream has to load the model from disk before transcribing the first chunk, adding seconds of startup latency. With the daemon running, a stream starts at once.
 
 When you activate a streaming model in `ostt model` and the daemon is stopped, OSTT prompts you to start it right away. You can also start or install it from the CLI:
 
@@ -67,26 +67,27 @@ ffmpeg -f pulse -i default -ac 1 -ar 16000 -f s16le - 2>/dev/null \
   | ostt transcribe - --stream --format jsonl
 ```
 
-- `--stream` requires `-` (stdin) and a streaming-capable local model (`parakeet/nemotron-*`, `moonshine/*`, `voxtral/*`, or a compatible custom GGUF).
+- `--stream` requires `-` (stdin), `--format jsonl` and a streaming-capable local model (`parakeet/nemotron-*`, `moonshine/*`, `voxtral/*`, or a compatible custom GGUF).
 - `--input-format s16le` and `--sample-rate 16000` are implied by `--stream` (only 16 kHz mono `s16le` is accepted in streaming mode).
-- Close stdin (EOF) when recording stops to flush buffered audio and emit the final transcript.
+- The audio ends when stdin closes (EOF), or at the first `SIGINT`, `SIGTERM` or `SIGHUP` once audio is arriving. OSTT then transcribes what is left and prints the final result. A second signal, or a signal before any audio arrives, aborts.
 - Non-streaming models fail fast before reading stdin with error kind `streaming_not_supported`.
+- With the daemon running, the daemon handles one stream at a time. While its model is busy, a new stream, or other work that would wait behind a stream, fails with error kind `daemon_busy` instead of queueing. A stream that sends no audio for 30 seconds is ended.
 
 ### JSONL Output Format (`--format jsonl`)
 
 Each line on stdout is a flushed JSON object:
 
 ```json
-{"event":"partial","committed":"Hello","tentative":" wor"}
-{"event":"partial","committed":"Hello world","tentative":""}
-{"event":"final","text":"Hello world.","raw_text":"Hello world.","model":"parakeet/nemotron-speech-streaming-en-0.6b","provider":"parakeet","transcription_ms":912,"processed":false,"saved_to_history":true,"history_id":42}
+{"event":"partial","committed":"And so","tentative":", my fellow Americans!"}
+{"event":"partial","committed":"And so, my fellow Americans!","tentative":" ask not what your country can do for you, ask what you can do for your country."}
+{"event":"final","text":"And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.","raw_text":"And so, my fellow Americans, ask not what your country can do for you, ask what you can do for your country.","model":"moonshine/moonshine-streaming-tiny","provider":"moonshine","model_id":"moonshine-streaming-tiny","history_id":76,"process":null,"timing":{"transcription_ms":927,"process_ms":null}}
 ```
 
 - **`partial`** events split the live hypothesis into:
-  - `committed`: append-only stable prefix safe to type into a window without rewriting.
-  - `tentative`: volatile trailing words that may still change on subsequent chunks.
-- **`final`** is emitted once after stdin closes, containing the authoritative transcript (after `[text.replace]` rules and any `-p` processing action), timing, and history metadata.
-- With `--format text` (default) or `--format json`, partial events are suppressed and only the final result is printed when stdin closes.
+  - `committed`: text the model has settled on. Each event repeats it in full and it grows as you speak; a slow reader can skip events and read the latest.
+  - `tentative`: trailing words that may still change on later chunks.
+- Partials are raw model output. The final text can still differ from the last partial, for example in punctuation, `[text.replace]` rules or a processing action.
+- **`final`** is printed once after the audio ends. It has the same fields as [`--format json`](./commands#json-output) (`text`, `raw_text`, `model`, `provider`, `model_id`, `history_id`, `process`, `timing`) plus `event`. `transcription_ms` counts from the end of the audio. `[text.replace]` rules and a `-p` processing action apply to the final text only. If delivery with `-o`, `-c` or `--paste` fails, `final` is not printed.
 
 ### Checking Streaming Support Programmatically
 
@@ -98,9 +99,10 @@ ostt model current --format json
 
 ```json
 {
+  "local": true,
+  "model": "parakeet/nemotron-3.5-asr-streaming-0.6b",
+  "model_id": "nemotron-3.5-asr-streaming-0.6b",
   "provider": "parakeet",
-  "model": "nemotron-3.5-asr-streaming-0.6b",
-  "id": "parakeet/nemotron-3.5-asr-streaming-0.6b",
   "streaming": true
 }
 ```
@@ -112,7 +114,7 @@ ostt model current --format json
 With `--format jsonl` or `--format json`, failures are written to stderr as a single JSON object so callers can handle them cleanly without scraping text:
 
 ```json
-{"error":{"kind":"streaming_not_supported","message":"Model 'parakeet/parakeet-ultra' does not support streaming transcription.","causes":[]}}
+{"error":{"kind":"streaming_not_supported","message":"Model 'whisper/turbo' does not support streaming transcription. Streaming requires a local model with streaming support.","causes":[]}}
 ```
 
 ## Related Pages

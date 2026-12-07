@@ -23,7 +23,7 @@ API keys are stored separately at `~/.local/share/ostt/credentials` with restric
 device = "default"
 reference_level_db = "auto"
 peak_volume_threshold = 90
-output_format = "mp3 -ab 16k -ar 12000"
+output_format = "libopus -b:a 24k -ar 16000"
 visualization = "spectrum"
 ```
 
@@ -312,7 +312,7 @@ If `terminal` is unset, OSTT probes terminals in this order:
 1. **Preferred:** ghostty, kitty, alacritty
 2. **Fallbacks:** foot, konsole, gnome-terminal, xfce4-terminal
 
-On macOS, Terminal.app does not support true color. Install a preferred terminal from the supported list.
+On macOS, the popup does not open in Terminal.app; install a terminal from the list above. Running `ostt` directly in Terminal.app works: on terminals without 24-bit color, OSTT draws with the nearest of their 256 or 16 colors. Set `COLORTERM=truecolor` to force 24-bit color on a terminal that supports it but is not detected.
 
 ## File Locations
 
