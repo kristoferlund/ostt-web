@@ -6,7 +6,7 @@ description: Release notes and notable changes for OSTT.
 
 ## [Unreleased]
 
-## 0.0.40 - 2026-12-07
+## 0.0.40 - 2026-12-08
 
 ### Added
 
