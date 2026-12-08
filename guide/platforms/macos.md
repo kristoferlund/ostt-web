@@ -5,7 +5,7 @@ description: Use OSTT on macOS with the OSTT Dictation menu bar app (beta), or s
 # macOS Setup
 
 ::: tip New: OSTT Dictation for macOS (beta)
-A menu bar app now makes OSTT your Mac's dictation tool. Hold Right Option, speak, and the text lands in the focused app, with no terminal popup. It adds live streaming dictation, a recording pill, and per-app AI actions. The app is in beta and the builds are not yet notarized by Apple, but you can use it today. See [macOS Dictation App](/guide/plugins/macos).
+A menu bar app now makes OSTT your Mac's dictation tool. Tap or hold Right Option, speak, and the text lands in the focused app, with no terminal popup. It adds live streaming dictation, a recording pill, and per-app AI actions. The app is in beta and the builds are not yet notarized by Apple, but you can use it today. See [macOS Dictation App](/guide/plugins/macos).
 :::
 
 This page sets up the terminal popup instead. The recommended popup setup uses Shortcuts.app. It is built into macOS and does not require a third-party automation tool.
