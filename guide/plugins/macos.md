@@ -13,6 +13,7 @@ The app is in beta, and you can use it today. The builds are not yet signed with
 | Key | Action |
 | --- | --- |
 | Hold `Right Option` | Record while held, paste on release |
+| Tap `Right Option` (with **Tap to start and stop** on) | Start; tap again to stop and paste |
 | A start/stop shortcut you choose | Start, or stop and paste |
 | `Esc` while dictating | Cancel without pasting |
 
@@ -55,7 +56,9 @@ Below them are the settings: the dictation keys, **Pause music and videos**, **L
 
 OSTT records from the default input device; pick it in **System Settings > Sound**. While you speak, the pill at the bottom of the screen shows a live level meter: `✕` cancels, and `✓` stops and transcribes.
 
-Right Option also types characters such as `@` and `é`. Typing with it held, or a tap shorter than 0.3 seconds, cancels instead of pasting.
+Right Option also types characters such as `@` and `é`, and still does: the app watches the key and never takes it from other apps. Typing with it held, or a tap shorter than 0.3 seconds, cancels instead of pasting.
+
+Prefer to tap? Turn on **Tap to start and stop** under the dictation keys in the setup window (off by default). A tap shorter than 0.3 seconds then starts dictation, and the next tap stops it and pastes. Holding the key still records until you release it; recording starts once the 0.3 seconds have passed, so a character typed with the key, such as `Option+2` for `@`, never starts dictation.
 
 **Live typing** is off by default, because it types into whichever window has focus. With it turned on and a streaming local model selected, words are typed into the focused window as you speak. If you switch to another window, typing pauses so nothing lands in the other app, and catches up when you return. If you finish in a different window, the full text goes to the clipboard. Apps with a processing action always stream silently, so your words are processed before they are pasted.
 
