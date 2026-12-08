@@ -1,10 +1,14 @@
 ---
-description: Set up OSTT as a global hotkey popup on macOS using Shortcuts.app. Install via the script or Homebrew, locate the binary, and bind a keyboard shortcut.
+description: Use OSTT on macOS with the OSTT Dictation menu bar app (beta), or set it up as a global hotkey popup using Shortcuts.app. Install via the script or Homebrew, locate the binary, and bind a keyboard shortcut.
 ---
 
 # macOS Setup
 
-The recommended macOS setup uses Shortcuts.app. It is built into macOS and does not require a third-party automation tool.
+::: tip New: OSTT Dictation for macOS (beta)
+A menu bar app now makes OSTT your Mac's dictation tool. Hold Right Option, speak, and the text lands in the focused app, with no terminal popup. It adds live streaming dictation, a recording pill, and per-app AI actions. The app is in beta and the builds are not yet notarized by Apple, but you can use it today. See [macOS Dictation App](/guide/plugins/macos).
+:::
+
+This page sets up the terminal popup instead. The recommended popup setup uses Shortcuts.app. It is built into macOS and does not require a third-party automation tool.
 
 ## Install OSTT
 

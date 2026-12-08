@@ -72,7 +72,7 @@ ostt -o notes.txt    # Write to file
 
 ## Use a Global Hotkey
 
-On Omarchy 4.5 or later, the [Omarchy dictation plugin](./plugins/omarchy.md) makes OSTT the engine behind Omarchy's own dictation keys with no popup (see [Dictation Plugins](./plugins.md) for desktop integrations). On Omarchy 4, the installer also binds `ALT+SPACE` to clipboard dictation in the popup. Elsewhere, bind this command in your desktop environment or in macOS Shortcuts.app:
+On Omarchy 4.5 or later, the [Omarchy dictation plugin](./plugins/omarchy.md) makes OSTT the engine behind Omarchy's own dictation keys with no popup (see [Dictation Plugins](./plugins.md) for desktop integrations). On Omarchy 4, the installer also binds `ALT+SPACE` to clipboard dictation in the popup. On macOS, the [macOS dictation app](./plugins/macos.md) (beta) does the same from the menu bar. Elsewhere, bind this command in your desktop environment or in macOS Shortcuts.app:
 
 ```bash
 ostt launch --paste
