@@ -4,7 +4,7 @@ description: OSTT Dictation for macOS (beta), a menu bar app that makes OSTT you
 
 # macOS Dictation App (Beta)
 
-[OSTT Dictation for macOS](https://github.com/kristoferlund/ostt-macos-dictate) makes OSTT the dictation tool on your Mac. Tap or hold Right Option and speak; OSTT transcribes with your chosen local or cloud model and pastes the text into the app you are typing in. No terminal opens. It lives in the menu bar and is the macOS counterpart of the [Omarchy Dictation Plugin](/guide/plugins/omarchy).
+[OSTT Dictation for macOS](https://github.com/kristoferlund/ostt-macos-dictate) makes OSTT the dictation tool on your Mac. Hold Right Option and speak; OSTT transcribes with your chosen local or cloud model and pastes the text into the app you are typing in. No terminal opens. It lives in the menu bar and is the macOS counterpart of the [Omarchy Dictation Plugin](/guide/plugins/omarchy).
 
 ::: warning Beta
 The app is in beta, and you can use it today. The builds are not yet signed with an Apple Developer ID or notarized, so macOS blocks the first launch. Open it anyway from **System Settings > Privacy & Security > Open Anyway**. Please [report anything that goes wrong](https://github.com/kristoferlund/ostt-macos-dictate/issues).
@@ -12,7 +12,6 @@ The app is in beta, and you can use it today. The builds are not yet signed with
 
 | Key | Action |
 | --- | --- |
-| Tap `Right Option` | Start; tap again to stop and paste |
 | Hold `Right Option` | Record while held, paste on release |
 | A start/stop shortcut you choose | Start, or stop and paste |
 | `Esc` while dictating | Cancel without pasting |
@@ -21,7 +20,7 @@ In apps you choose, dictation can also take spoken instructions. Say "reply sayi
 
 ## Features
 
-- **System-wide dictation keys:** Tap the dictation key to start and stop, or hold it to talk, in any app. A start/stop shortcut too.
+- **System-wide dictation keys:** A hold-to-talk key and a start/stop shortcut that work in any app.
 - **Local and cloud models:** Runs Parakeet, Whisper, Moonshine, and Voxtral locally on the GPU through Metal, or any cloud model OSTT supports.
 - **Streaming dictation (live or background):** With a [streaming local model](/guide/streaming), types words into the focused window as you speak, or streams silently and pastes the complete text with near-zero wait when you stop.
 - **Recording pill and menu bar icon:** A pill with a live level meter and cancel and finish buttons that never takes keyboard focus, and a menu bar icon that shows when OSTT is recording or transcribing.
@@ -56,7 +55,7 @@ Below them are the settings: the dictation keys, **Pause music and videos**, **L
 
 OSTT records from the default input device; pick it in **System Settings > Sound**. While you speak, the pill at the bottom of the screen shows a live level meter: `✕` cancels, and `✓` stops and transcribes.
 
-A press shorter than 0.3 seconds is a tap; a longer one is a hold, which starts recording once the 0.3 seconds have passed. Right Option also types characters such as `@` and `é`, so another key pressed with it leaves dictation alone. Typing while a hold records cancels it instead of pasting.
+Right Option also types characters such as `@` and `é`. Typing with it held, or a tap shorter than 0.3 seconds, cancels instead of pasting.
 
 **Live typing** is off by default, because it types into whichever window has focus. With it turned on and a streaming local model selected, words are typed into the focused window as you speak. If you switch to another window, typing pauses so nothing lands in the other app, and catches up when you return. If you finish in a different window, the full text goes to the clipboard. Apps with a processing action always stream silently, so your words are processed before they are pasted.
 
