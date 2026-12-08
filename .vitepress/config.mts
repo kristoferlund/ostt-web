@@ -177,7 +177,8 @@ export default defineConfig({
         text: 'Dictation Plugins',
         items: [
           { text: 'Overview', link: '/guide/plugins' },
-          { text: 'Omarchy Dictation', link: '/guide/plugins/omarchy' }
+          { text: 'Omarchy Dictation', link: '/guide/plugins/omarchy' },
+          { text: 'macOS Dictation (Beta)', link: '/guide/plugins/macos' }
         ]
       },
       {

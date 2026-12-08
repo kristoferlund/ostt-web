@@ -22,7 +22,7 @@ The built-in [`ostt launch`](/guide/commands#launch-popup) popup works on any Li
 | Platform | Plugin | Status | Guide |
 | --- | --- | --- | --- |
 | **Omarchy (Linux / Hyprland)** | [`ostt-omarchy-dictate`](https://github.com/kristoferlund/ostt-omarchy-dictate) | Available (Omarchy 4.5+) | [Omarchy Dictation Plugin](/guide/plugins/omarchy) |
-| **macOS** | Native macOS dictation plugin | In development | Use [macOS Shortcuts setup](/guide/platforms/macos) in the meantime |
+| **macOS** | [`ostt-macos-dictate`](https://github.com/kristoferlund/ostt-macos-dictate) | Beta (macOS 15+, not yet notarized) | [macOS Dictation App](/guide/plugins/macos) |
 
 Looking for popup hotkey setup on another desktop? See [Omarchy / Hyprland](/guide/platforms/hyprland), [GNOME](/guide/platforms/gnome), [KDE Plasma](/guide/platforms/kde), or [macOS](/guide/platforms/macos).
 
