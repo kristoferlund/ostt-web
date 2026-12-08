@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { useSpine } from '../spine'
 import { useTagline } from '../tagline'
 import SpineNode from './SpineNode.vue'
+import PlatformPresentation from './PlatformPresentation.vue'
 
 const INSTALL = 'curl -fsSL https://ostt.ai/install | bash'
 
@@ -136,6 +137,10 @@ const offsets = [36, 8, 64, 40, 12, 72, 48, 20, 0, 56, 28, 44]
       </div>
     </section>
 
+    <section id="desktop-dictation" aria-label="Desktop dictation plugins">
+      <PlatformPresentation />
+    </section>
+
     <!-- Local models -->
     <section class="chapter">
       <SpineNode />
@@ -266,20 +271,6 @@ const offsets = [36, 8, 64, 40, 12, 72, 48, 20, 0, 56, 28, 44]
       </div>
     </section>
 
-    <!-- Omarchy -->
-    <section class="chapter">
-      <SpineNode />
-      <header class="chapter-head mask" data-reveal>
-        <p class="kicker">On Omarchy</p>
-        <h2>Dictation that takes instructions.</h2>
-        <p>
-          On Omarchy, OSTT becomes the system's dictation, and <span class="action-pill"><span aria-hidden="true">👻</span>
-          Ghostwriter</span> reads your screen and writes replies with the AI agent you already use.
-        </p>
-        <p class="see"><a href="/omarchy">See OSTT on Omarchy <span aria-hidden="true">→</span></a></p>
-      </header>
-    </section>
-
     <!-- Install -->
     <section class="chapter end">
       <SpineNode />
@@ -305,31 +296,14 @@ const offsets = [36, 8, 64, 40, 12, 72, 48, 20, 0, 56, 28, 44]
 </template>
 
 <style scoped>
-.chapter-head p a,
-.see a {
+.chapter-head p a {
   color: var(--ink);
   text-decoration: underline;
   text-decoration-color: rgb(165 180 255 / 50%);
   text-underline-offset: 3px;
 }
-.see {
-  margin-top: 22px !important;
-}
-.see a {
-  font-weight: 500;
-}
-.action-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3em;
-  padding: 0.05em 0.6em 0.1em 0.45em;
-  border: 1px solid rgb(165 180 255 / 35%);
-  border-radius: 99px;
-  background: rgb(165 180 255 / 10%);
-  color: var(--ink);
-  font-weight: 500;
-  line-height: 1.35;
-  white-space: nowrap;
+#desktop-dictation {
+  scroll-margin-top: 72px;
 }
 
 /* Terminal sessions, typed once they come into view. */

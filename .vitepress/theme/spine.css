@@ -69,6 +69,28 @@
   margin-top: 120px;
   padding: 28px 8px;
 }
+/* Platform wordmarks: macOS from Simple Icons; Omarchy from the Omarchy distribution. */
+.platform-mark {
+  display: block;
+  width: 140px;
+  height: 36px;
+  background: currentColor;
+  forced-color-adjust: none;
+  mask: var(--platform-logo) left center / contain no-repeat;
+}
+.macos-mark {
+  --platform-logo: url('/platforms/macos.svg');
+}
+.omarchy-mark {
+  --platform-logo: url('/platforms/omarchy.svg');
+}
+.platform-hero { width: min(100%, 460px); }
+.spine-page .hero:has(.platform-hero) {
+  padding-top: clamp(32px, 6vw, 72px);
+}
+.spine-page .platform-hero + .hero-text {
+  margin-top: clamp(18px, 4vw, 50px);
+}
 .spine-page .hero h1 {
   margin: 0;
   font-size: clamp(2.4rem, 7vw, 4.75rem);

@@ -5,13 +5,13 @@ description: "OSTT dictation for Omarchy takes instructions: ask for a reply ins
 ---
 
 <script setup>
-import OmarchyLanding from './.vitepress/theme/components/OmarchyLanding.vue'
+import DictationLanding from './.vitepress/theme/components/DictationLanding.vue'
 import SiteFooter from './.vitepress/theme/components/SiteFooter.vue'
 import SiteHeader from './.vitepress/theme/components/SiteHeader.vue'
 </script>
 
 <SiteHeader docs="/guide/plugins/omarchy" github="https://github.com/kristoferlund/ostt-omarchy-dictate" />
 
-<OmarchyLanding />
+<DictationLanding platform="omarchy" />
 
 <SiteFooter />

@@ -32,6 +32,7 @@ const columns = [
     title: 'Platforms & Plugins',
     links: [
       { text: 'Dictation plugins', href: '/guide/plugins' },
+      { text: 'macOS dictation overview', href: '/macos' },
       { text: 'Omarchy plugin overview', href: '/omarchy' },
       { text: 'Omarchy plugin guide', href: '/guide/plugins/omarchy' },
       { text: 'macOS setup', href: '/guide/platforms/macos' },
@@ -44,7 +45,8 @@ const columns = [
     title: 'Project',
     links: [
       { text: 'OSTT on GitHub', href: 'https://github.com/kristoferlund/ostt' },
-      { text: 'Plugin on GitHub', href: 'https://github.com/kristoferlund/ostt-omarchy-dictate' },
+      { text: 'macOS app on GitHub', href: 'https://github.com/kristoferlund/ostt-macos-dictate' },
+      { text: 'Omarchy plugin on GitHub', href: 'https://github.com/kristoferlund/ostt-omarchy-dictate' },
       { text: 'Report an issue', href: 'https://github.com/kristoferlund/ostt/issues' },
       { text: 'Changelog', href: '/guide/changelog' },
       { text: 'Install with an AI agent', href: '/guide/ai-skill' }

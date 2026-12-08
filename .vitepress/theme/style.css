@@ -173,6 +173,11 @@ p code {
   color: var(--color-ink);
 }
 
+.header-nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
 /* ------------------------------------------------
    Landing
 ------------------------------------------------ */

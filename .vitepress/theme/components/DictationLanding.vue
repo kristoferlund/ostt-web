@@ -1,14 +1,22 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { useSpine } from '../spine'
 import { useTagline } from '../tagline'
 import SpineNode from './SpineNode.vue'
+import PlatformArtwork from './PlatformArtwork.vue'
+
+// The landing page of a dictation plugin. The macOS and Omarchy pages share
+// it, so they stay alike; only what differs per platform is set here.
+const props = defineProps<{ platform: 'macos' | 'omarchy' }>()
+const mac = computed(() => props.platform === 'macos')
 
 // The action that takes instructions and sees the screen. One place, so a
 // new name is a one-line change.
 const ASSISTANT = 'Ghostwriter'
 
 const INSTALL = 'omarchy plugin add https://github.com/kristoferlund/ostt-omarchy-dictate.git --enable'
+const DMG = 'https://github.com/kristoferlund/ostt-macos-dictate/releases/latest/download/OSTT-Dictation.dmg'
+const REPO = computed(() => `https://github.com/kristoferlund/ostt-${props.platform}-dictate`)
 
 type Word = { w: string; hl: boolean; b: boolean; i: number }
 
@@ -60,7 +68,7 @@ const agents = [
 const facts = [
   {
     title: 'Local and streaming',
-    text: 'Parakeet, Whisper, Moonshine, and Voxtral on your CPU or GPU — batch or live/background streaming, kept loaded so dictation starts at once.',
+    text: 'Parakeet, Whisper, Moonshine, and Voxtral on your own machine, on the GPU where there is one. Kept loaded so dictation starts at once.',
     // a chip
     icon: ['M7 7h10v10H7z', 'M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4', 'M10.5 10.5h3v3h-3z']
   },
@@ -139,11 +147,22 @@ function stop(name: string) {
   clearTimeout(timers[name])
 }
 
-const { tagline, ready, track } = useTagline([
-  ['Dictation that takes', 'instructions.'],
-  ['Dictation with', 'superpowers.'],
-  ['Ask for the reply,', 'not the transcript.']
-])
+const { tagline, ready, track } = useTagline(
+  props.platform === 'macos'
+    ? [
+        ['Hold Right Option.', 'Dictate on your Mac.'],
+        ['Dictation that takes', 'instructions.'],
+        ['Ask for the reply,', 'not the transcript.']
+      ]
+    : [
+        ['Dictation that takes', 'instructions.'],
+        ['Dictation with', 'superpowers.'],
+        ['Ask for the reply,', 'not the transcript.']
+      ]
+)
+function download() {
+  track('Download macOS DMG')
+}
 
 const copied = ref(false)
 function copyInstall() {
@@ -164,24 +183,35 @@ onBeforeUnmount(() => Object.keys(timelines).forEach(stop))
 </script>
 
 <template>
-  <main ref="root" class="spine-page" :class="{ reduced }" :style="style">
+  <main ref="root" class="spine-page" :class="[{ reduced }, platform]" :style="style">
     <div ref="spine" class="spine" aria-hidden="true"><div class="spine-lit"></div></div>
 
     <!-- Hero -->
     <section class="hero">
-      <span ref="logo" class="hero-mark" role="img" aria-label="OSTT"></span>
+      <div ref="logo" class="platform-hero">
+        <PlatformArtwork :platform="platform" />
+      </div>
       <div class="hero-text mask">
-        <p class="kicker">OSTT for Omarchy</p>
         <h1 :class="{ ready }"><template v-for="(line, i) in tagline" :key="i"><br v-if="i" />{{ line }}</template></h1>
-        <p class="lede">
+        <p v-if="mac" class="lede">
+          Hold the key in any Mac app and speak; release, and your words are pasted. Or ask for a reply instead of a transcript,
+          and your agent reads the screen and writes it for you.
+        </p>
+        <p v-else class="lede">
           Talk to any app on Omarchy. Ask for a reply instead of just a transcript, and your agent reads the screen and writes it
           for you.
         </p>
-        <button class="install" type="button" :class="{ copied }" @click="copyInstall" aria-label="Copy the install command">
-          <code><span class="dim">omarchy plugin add https://github.com/kristoferlund/</span><b>ostt-omarchy-dictate</b><span class="dim">.git --enable</span></code>
-          <span class="install-state">{{ copied ? 'Copied' : 'Copy' }}</span>
-        </button>
-        <p class="free">Free and open source <span aria-hidden="true">·</span> MIT</p>
+        <template v-if="mac">
+          <a class="install download" :href="DMG" @click="download"><code><b>Download for macOS</b></code><span class="install-state">.dmg</span></a>
+          <p class="free">Free beta <span aria-hidden="true">·</span> macOS 15+ <span aria-hidden="true">·</span> Apple Silicon &amp; Intel</p>
+        </template>
+        <template v-else>
+          <button class="install" type="button" :class="{ copied }" @click="copyInstall" aria-label="Copy the install command">
+            <code><span class="dim">omarchy plugin add https://github.com/kristoferlund/</span><b>ostt-omarchy-dictate</b><span class="dim">.git --enable</span></code>
+            <span class="install-state">{{ copied ? 'Copied' : 'Copy' }}</span>
+          </button>
+          <p class="free">Free and open source <span aria-hidden="true">·</span> MIT</p>
+        </template>
       </div>
     </section>
 
@@ -191,7 +221,8 @@ onBeforeUnmount(() => Object.keys(timelines).forEach(stop))
       <header class="chapter-head mask" data-reveal>
         <p class="kicker">Dictate</p>
         <h2>Speak into any app.</h2>
-        <p>OSTT plugs into Omarchy's own dictation. Talk, and your words land where your cursor is, in any app.</p>
+        <p v-if="mac">Hold Right Option and talk. Your words land where your cursor is, in any app, and OSTT stays in the menu bar.</p>
+        <p v-else>OSTT plugs into Omarchy's own dictation. Talk, and your words land where your cursor is, in any app.</p>
         <p class="local">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H4zM9 20h6M12 16v4" /></svg>
           <span><b>Transcribed on your own machine.</b> <span class="dim-inline">Parakeet or Whisper, no cloud.</span></span>
@@ -200,6 +231,7 @@ onBeforeUnmount(() => Object.keys(timelines).forEach(stop))
 
       <div class="screen" data-scene="issue" :data-phase="phase.issue">
         <div class="win issue">
+          <span v-if="mac" class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
           <div class="issue-top">
             <span class="issue-state">Open</span>
             <span class="issue-title">Export fails for file names with spaces <span class="dim">#482</span></span>
@@ -271,6 +303,7 @@ onBeforeUnmount(() => Object.keys(timelines).forEach(stop))
 
       <div class="screen" data-scene="slack" :data-phase="phase.slack">
         <div class="win slack">
+          <span v-if="mac" class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
           <aside class="slack-side">
             <p class="ws">Northwind</p>
             <p class="ch on"># release</p>
@@ -330,6 +363,7 @@ onBeforeUnmount(() => Object.keys(timelines).forEach(stop))
 
       <div class="screen" data-scene="editor" :data-phase="phase.editor">
         <div class="win editor">
+          <span v-if="mac" class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
           <p class="editor-top">release-notes.md</p>
           <div class="doc">
             <h3>OSTT 2.4</h3>
@@ -366,8 +400,9 @@ onBeforeUnmount(() => Object.keys(timelines).forEach(stop))
         <p class="kicker">Choose</p>
         <h2>Choose what dictation does in each app.</h2>
         <p>
-          Plain transcription in the terminal, Text cleanup in your notes, {{ ASSISTANT }} in Slack. Right-click OSTT's microphone
-          in Omarchy's top bar and pick a processing action for each app, and whether it sees the screen.
+          Plain transcription in the terminal, Text cleanup in your notes, {{ ASSISTANT }} in Slack.
+          <template v-if="mac">Click OSTT's microphone in the menu bar</template><template v-else>Right-click OSTT's microphone
+          in Omarchy's top bar</template> and pick a processing action for each app, and whether it sees the screen.
         </p>
       </header>
       <div class="card" data-reveal>
@@ -405,27 +440,62 @@ onBeforeUnmount(() => Object.keys(timelines).forEach(stop))
       </div>
 
       <div class="get mask" data-reveal>
-        <h2>Try it.</h2>
-        <p class="get-sub">
-          Install the plugin to make OSTT Omarchy's default dictation tool. OSTT is free and requires no account. The plugin is open
-          source and MIT licensed.
-        </p>
-        <button class="install big" type="button" :class="{ copied }" @click="copyInstall" aria-label="Copy the install command">
-          <code><span class="dim">omarchy plugin add https://github.com/kristoferlund/</span><b>ostt-omarchy-dictate</b><span class="dim">.git --enable</span></code>
-          <span class="install-state">{{ copied ? 'Copied' : 'Copy' }}</span>
-        </button>
+        <template v-if="mac">
+          <h2>Try the beta.</h2>
+          <p class="get-sub">
+            Download the DMG, drag <b>OSTT Dictation</b> into Applications and open it; setup installs OSTT and a model for you.
+            The beta works today but is not notarized by Apple yet, so the first time, choose <b>Open Anyway</b> in System Settings
+            › Privacy &amp; Security.
+          </p>
+          <a class="install big download" :href="DMG" @click="download"><code><b>Download for macOS</b></code><span class="install-state">.dmg</span></a>
+        </template>
+        <template v-else>
+          <h2>Try it.</h2>
+          <p class="get-sub">
+            Install the plugin to make OSTT Omarchy's default dictation tool. OSTT is free and requires no account. The plugin is open
+            source and MIT licensed.
+          </p>
+          <button class="install big" type="button" :class="{ copied }" @click="copyInstall" aria-label="Copy the install command">
+            <code><span class="dim">omarchy plugin add https://github.com/kristoferlund/</span><b>ostt-omarchy-dictate</b><span class="dim">.git --enable</span></code>
+            <span class="install-state">{{ copied ? 'Copied' : 'Copy' }}</span>
+          </button>
+        </template>
       </div>
     </section>
 
     <nav ref="end" class="explore" aria-label="Learn more">
-      <a class="primary" href="/guide/plugins/omarchy">Setup guide <span aria-hidden="true">→</span></a>
+      <a class="primary" :href="`/guide/plugins/${platform}`">Setup guide <span aria-hidden="true">→</span></a>
       <a href="/guide/processing">Processing actions <span aria-hidden="true">→</span></a>
-      <a href="https://github.com/kristoferlund/ostt-omarchy-dictate">GitHub <span aria-hidden="true">↗</span></a>
+      <a :href="REPO">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </main>
 </template>
 
 <style scoped>
+/* macOS: rounded windows with traffic lights, a hairline border and a soft
+   shadow, where Omarchy has Hyprland's square borders. */
+.macos .win {
+  padding-top: 28px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 12px;
+  box-shadow: 0 30px 70px -30px rgb(0 0 0 / 80%);
+}
+.macos .win > .lights {
+  position: absolute;
+  top: 10px;
+  left: 13px;
+  display: flex;
+  gap: 7px;
+}
+.macos .win > .lights i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.macos .win > .lights i:nth-child(2) { background: #febc2e; }
+.macos .win > .lights i:nth-child(3) { background: #28c840; }
+.download { text-decoration: none; }
 .local {
   display: flex;
   align-items: center;
