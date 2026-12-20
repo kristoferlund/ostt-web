@@ -30,6 +30,7 @@
 ## Dictation Plugins
 
 - [Dictation Plugins](https://ostt.ai/guide/plugins): Native desktop dictation plugins powered by OSTT's headless CLI: zero-popup hotkeys, live or background streaming dictation, per-app context-aware AI actions, and focus-safe delivery across platforms.
+- [macOS Dictation App](https://ostt.ai/guide/plugins/macos): Install the signed and notarized OSTT Dictation app, set up microphone and app control permissions, and use hold-to-talk, tap to toggle, live typing, and optional screenshots.
 - [Omarchy Dictation Plugin](https://ostt.ai/guide/plugins/omarchy): OSTT as the Omarchy 4.5+ dictation backend via the ostt-omarchy-dictate plugin: install, keys, streaming dictation (Type while speaking on for live typing or off for silent background streaming), bar widget, media pause, and per-app context-aware dictation through your own AI agent with optional window screenshots.
 
 ## Platform Setup

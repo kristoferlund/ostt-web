@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The home page's pointers to the two dictation plugins.
 const plugins = [
-  { id: 'macos', name: 'macOS', text: 'A menu bar app. Hold Right Option and speak into any app.', more: 'Download the beta' },
+  { id: 'macos', name: 'macOS', text: 'A menu bar app. Hold Right Option and speak into any app.', more: 'Download for macOS' },
   { id: 'omarchy', name: 'Omarchy', text: 'Behind Omarchy’s own dictation keys, with a bar widget.', more: 'Add the plugin' }
 ] as const
 </script>

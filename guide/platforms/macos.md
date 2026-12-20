@@ -1,11 +1,11 @@
 ---
-description: Use OSTT on macOS with the OSTT Dictation menu bar app (beta), or set it up as a global hotkey popup using Shortcuts.app. Install via the script or Homebrew, locate the binary, and bind a keyboard shortcut.
+description: Download the signed OSTT Dictation menu bar app for macOS 15 or later, or set up a terminal popup with Homebrew and Shortcuts.app.
 ---
 
 # macOS Setup
 
-::: tip New: OSTT Dictation for macOS (beta)
-A menu bar app now makes OSTT your Mac's dictation tool. Hold Right Option, speak, and the text lands in the focused app, with no terminal popup. It adds live streaming dictation, a recording pill, and per-app AI actions. The app is in beta and the builds are not yet notarized by Apple, but you can use it today. See [macOS Dictation App](/guide/plugins/macos).
+::: tip OSTT Dictation for macOS
+[Download the signed and notarized DMG](https://github.com/kristoferlund/ostt-macos-dictate/releases/latest/download/OSTT-Dictation.dmg) for macOS 15 or later on Apple Silicon or Intel. Drag **OSTT Dictation** into Applications and open it. Follow the [menu bar app guide](/guide/plugins/macos#install) to choose a model and set up hold-to-talk and automatic paste.
 :::
 
 This page sets up the terminal popup instead. The recommended popup setup uses Shortcuts.app. It is built into macOS and does not require a third-party automation tool.
@@ -132,9 +132,7 @@ ostt launch --paste
 
 If clipboard output is missing, make sure `-c` is in the shell command. Without `-c`, output goes to stdout inside the popup.
 
-Paste output uses `cmd+v` by default on macOS. It may require Accessibility permission for the terminal or automation process that sends the paste shortcut.
-
-When macOS shows an Accessibility Access prompt such as `"Ghostty" would like to control this computer using accessibility features`, choose Open System Settings and enable the app under Privacy & Security > Accessibility. If you use kitty or Alacritty instead of Ghostty, approve that terminal app.
+The popup sends `cmd+v` through the terminal or automation process. If macOS asks for permission, check that process (for example, Ghostty) in **System Settings > Privacy & Security**. The [permission name depends on your macOS version](/guide/plugins/macos#permissions). To paste manually instead, use `ostt launch -c` and press `cmd+v` yourself.
 
 With `--paste`, OSTT waits for the previous app to regain focus before sending `cmd+v`. If paste still lands in the wrong app, increase `post_popup_delay_ms` in `[output.paste]`.
 

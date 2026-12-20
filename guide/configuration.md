@@ -221,7 +221,7 @@ Linux paste shortcuts differ by app and desktop. GUI apps commonly use `ctrl+v`;
 
 ### macOS
 
-On macOS, paste mode uses `osascript`/System Events to send `cmd+v`. macOS may prompt for Accessibility permission for the terminal app running OSTT, such as Ghostty. If paste does not work, open System Settings > Privacy & Security > Accessibility and enable the app shown in the permission prompt.
+On macOS, the CLI uses `osascript` and System Events to send `cmd+v`. If paste does not work, check the permissions for the terminal running OSTT, such as Ghostty, in **System Settings > Privacy & Security**. The [name of the app control permission](/guide/plugins/macos#permissions) depends on your macOS version. The OSTT Dictation menu bar app has its own entry.
 
 ## Local Transcription
 

@@ -80,7 +80,9 @@ const facts = [
   },
   {
     title: 'Screenshots on request',
-    text: 'Only in the apps you choose, sent only to your agent, deleted when the dictation is done.',
+    text: mac.value
+      ? 'Off by default. Choose which apps can share a window screenshot with your agent. Requires Screen Recording permission.'
+      : 'Only in the apps you choose, sent only to your agent, deleted when the dictation is done.',
     // a viewfinder around an eye
     icon: ['M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4', 'M6.5 12s2-3.5 5.5-3.5 5.5 3.5 5.5 3.5-2 3.5-5.5 3.5S6.5 12 6.5 12z', 'M12 11v2']
   },
@@ -194,8 +196,8 @@ onBeforeUnmount(() => Object.keys(timelines).forEach(stop))
       <div class="hero-text mask">
         <h1 :class="{ ready }"><template v-for="(line, i) in tagline" :key="i"><br v-if="i" />{{ line }}</template></h1>
         <p v-if="mac" class="lede">
-          Hold the key in any Mac app and speak; release, and your words are pasted. Or ask for a reply instead of a transcript,
-          and your agent reads the screen and writes it for you.
+          Hold Right Option to speak. Release to paste your words at the cursor. Want help writing a reply?
+          You can share the current window with Ghostwriter in the apps you choose.
         </p>
         <p v-else class="lede">
           Talk to any app on Omarchy. Ask for a reply instead of just a transcript, and your agent reads the screen and writes it
@@ -203,7 +205,7 @@ onBeforeUnmount(() => Object.keys(timelines).forEach(stop))
         </p>
         <template v-if="mac">
           <a class="install download" :href="DMG" @click="download"><code><b>Download for macOS</b></code><span class="install-state">.dmg</span></a>
-          <p class="free">Free beta <span aria-hidden="true">·</span> macOS 15+ <span aria-hidden="true">·</span> Apple Silicon &amp; Intel</p>
+          <p class="free">Free <span aria-hidden="true">·</span> macOS 15+ <span aria-hidden="true">·</span> Apple Silicon &amp; Intel</p>
         </template>
         <template v-else>
           <button class="install" type="button" :class="{ copied }" @click="copyInstall" aria-label="Copy the install command">
@@ -296,7 +298,7 @@ onBeforeUnmount(() => Object.keys(timelines).forEach(stop))
         <h2>Say what you want written.</h2>
         <p>
           <span class="action-pill"><span aria-hidden="true">👻</span> {{ ASSISTANT }}</span> is the processing action that
-          takes instructions. Turn it on for an app, and OSTT sends your agent a
+          takes instructions. Turn on screenshots for that app, and OSTT sends your agent a
           screenshot along with your words. The agent reads the conversation and writes the reply, names and dates included.
         </p>
       </header>
@@ -401,7 +403,7 @@ onBeforeUnmount(() => Object.keys(timelines).forEach(stop))
         <h2>Choose what dictation does in each app.</h2>
         <p>
           Plain transcription in the terminal, Text cleanup in your notes, {{ ASSISTANT }} in Slack.
-          <template v-if="mac">Click OSTT's microphone in the menu bar</template><template v-else>Right-click OSTT's microphone
+          <template v-if="mac">Click the OSTT waveform in the menu bar</template><template v-else>Right-click OSTT's microphone
           in Omarchy's top bar</template> and pick a processing action for each app, and whether it sees the screen.
         </p>
       </header>
@@ -441,11 +443,11 @@ onBeforeUnmount(() => Object.keys(timelines).forEach(stop))
 
       <div class="get mask" data-reveal>
         <template v-if="mac">
-          <h2>Try the beta.</h2>
+          <h2>Get OSTT Dictation for Mac.</h2>
           <p class="get-sub">
-            Download the DMG, drag <b>OSTT Dictation</b> into Applications and open it; setup installs OSTT and a model for you.
-            The beta works today but is not notarized by Apple yet, so the first time, choose <b>Open Anyway</b> in System Settings
-            › Privacy &amp; Security.
+            The app and DMG are signed with Developer ID and notarized by Apple.
+            Drag <b>OSTT Dictation</b> into Applications and open it. Setup helps you install OSTT and choose a model.
+            <a href="/guide/plugins/macos#permissions">See which permissions hold-to-talk and automatic paste use.</a>
           </p>
           <a class="install big download" :href="DMG" @click="download"><code><b>Download for macOS</b></code><span class="install-state">.dmg</span></a>
         </template>

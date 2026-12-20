@@ -1,7 +1,7 @@
 ---
 layout: false
 title: "Voice Dictation for macOS: Hold Right Option to Talk"
-description: "Dictate into Mac apps from the menu bar with OSTT. Use offline speech-to-text, stream words as you speak, or ask Ghostwriter to draft a reply. Download the beta for macOS 15+."
+description: "Download OSTT Dictation for macOS 15 or later. Signed with Developer ID and notarized by Apple. Dictate offline, stream text as you speak, or draft replies with Ghostwriter."
 ---
 
 <script setup>
