@@ -74,7 +74,7 @@ const facts = [
   },
   {
     title: 'Never loses a word',
-    text: 'If the agent fails or takes too long, your words are pasted as you said them.',
+    text: 'If the agent fails or takes too long, you still get your words as you said them.',
     // a speech bubble with a check
     icon: ['M4 5h16v11H9l-5 4z', 'M8.5 10.5l2.5 2.5 4.5-4.5']
   },
@@ -152,7 +152,7 @@ function stop(name: string) {
 const { tagline, ready, track } = useTagline(
   props.platform === 'macos'
     ? [
-        ['Hold Right Option.', 'Dictate on your Mac.'],
+        ['Press Option-Space.', 'Dictate on your Mac.'],
         ['Dictation that takes', 'instructions.'],
         ['Ask for the reply,', 'not the transcript.']
       ]
@@ -196,8 +196,8 @@ onBeforeUnmount(() => Object.keys(timelines).forEach(stop))
       <div class="hero-text mask">
         <h1 :class="{ ready }"><template v-for="(line, i) in tagline" :key="i"><br v-if="i" />{{ line }}</template></h1>
         <p v-if="mac" class="lede">
-          Hold Right Option to speak. Release to paste your words at the cursor. Want help writing a reply?
-          You can share the current window with Ghostwriter in the apps you choose.
+          Press Option-Space, speak, then press it again. Paste your words anywhere with ⌘V.
+          All you need is microphone access.
         </p>
         <p v-else class="lede">
           Talk to any app on Omarchy. Ask for a reply instead of just a transcript, and your agent reads the screen and writes it
@@ -223,7 +223,7 @@ onBeforeUnmount(() => Object.keys(timelines).forEach(stop))
       <header class="chapter-head mask" data-reveal>
         <p class="kicker">Dictate</p>
         <h2>Speak into any app.</h2>
-        <p v-if="mac">Hold Right Option and talk. Your words land where your cursor is, in any app, and OSTT stays in the menu bar.</p>
+        <p v-if="mac">OSTT stays in the menu bar and copies your words to the clipboard. Prefer to skip ⌘V? Turn on <a href="/guide/plugins/macos#permissions">automatic paste</a> in Setup.</p>
         <p v-else>OSTT plugs into Omarchy's own dictation. Talk, and your words land where your cursor is, in any app.</p>
         <p class="local">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H4zM9 20h6M12 16v4" /></svg>
@@ -447,7 +447,7 @@ onBeforeUnmount(() => Object.keys(timelines).forEach(stop))
           <p class="get-sub">
             The app and DMG are signed with Developer ID and notarized by Apple.
             Drag <b>OSTT Dictation</b> into Applications and open it. Setup helps you install OSTT and choose a model.
-            <a href="/guide/plugins/macos#permissions">See which permissions hold-to-talk and automatic paste use.</a>
+            <a href="/guide/plugins/macos#permissions">Learn about optional automatic paste, hold-to-talk and live typing.</a>
           </p>
           <a class="install big download" :href="DMG" @click="download"><code><b>Download for macOS</b></code><span class="install-state">.dmg</span></a>
         </template>
