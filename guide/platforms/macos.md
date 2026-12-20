@@ -5,7 +5,7 @@ description: Download the signed OSTT Dictation menu bar app for macOS 15 or lat
 # macOS Setup
 
 ::: tip OSTT Dictation for macOS
-[Download the signed and notarized DMG](https://github.com/kristoferlund/ostt-macos-dictate/releases/latest/download/OSTT-Dictation.dmg) for macOS 15 or later on Apple Silicon or Intel. Drag **OSTT Dictation** into Applications and open it. Follow the [menu bar app guide](/guide/plugins/macos#install) to choose a model and set up hold-to-talk and automatic paste.
+[Download the signed and notarized DMG](https://github.com/kristoferlund/ostt-macos-dictate/releases/latest/download/OSTT-Dictation.dmg) for macOS 15 or later on Apple Silicon or Intel. Drag **OSTT Dictation** into Applications and open it. [Choose a model and allow the microphone](/guide/plugins/macos#install). Press `⌥Space` to start and stop, then `⌘V` to paste. [Automatic paste and hold-to-talk](/guide/plugins/macos#permissions) are optional.
 :::
 
 This page sets up the terminal popup instead. The recommended popup setup uses Shortcuts.app. It is built into macOS and does not require a third-party automation tool.

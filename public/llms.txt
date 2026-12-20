@@ -30,7 +30,7 @@
 ## Dictation Plugins
 
 - [Dictation Plugins](https://ostt.ai/guide/plugins): Native desktop dictation plugins powered by OSTT's headless CLI: zero-popup hotkeys, live or background streaming dictation, per-app context-aware AI actions, and focus-safe delivery across platforms.
-- [macOS Dictation App](https://ostt.ai/guide/plugins/macos): Install the signed and notarized OSTT Dictation app, set up microphone and app control permissions, and use hold-to-talk, tap to toggle, live typing, and optional screenshots.
+- [macOS Dictation App](https://ostt.ai/guide/plugins/macos): Set up clipboard dictation with only microphone access. Learn about optional app control for automatic paste, hold-to-talk and live typing, and separate Screen Recording access for screenshots.
 - [Omarchy Dictation Plugin](https://ostt.ai/guide/plugins/omarchy): OSTT as the Omarchy 4.5+ dictation backend via the ostt-omarchy-dictate plugin: install, keys, streaming dictation (Type while speaking on for live typing or off for silent background streaming), bar widget, media pause, and per-app context-aware dictation through your own AI agent with optional window screenshots.
 
 ## Platform Setup
@@ -57,7 +57,7 @@
 ## Landing Pages
 
 - [OSTT CLI](https://ostt.ai/): Command-line speech-to-text for Linux and macOS, with installation instructions and examples.
-- [Voice Dictation for macOS](https://ostt.ai/macos): Download the OSTT Dictation menu bar app for macOS 15 or later. Hold Right Option for offline or streaming dictation, or assign Ghostwriter to draft replies in selected apps.
+- [Voice Dictation for macOS](https://ostt.ai/macos): Download OSTT Dictation for macOS 15 or later. Dictate with Option-Space, paste with Command-V, or use Ghostwriter to draft replies in selected apps.
 - [Omarchy Dictation That Takes Instructions](https://ostt.ai/omarchy): The OSTT dictation plugin for Omarchy 4.5+: speak into any app with local Parakeet, Whisper, Moonshine, and Voxtral transcription (including live or background streaming dictation), and choose a processing action per app. Ghostwriter runs on your existing Claude Code, Codex, OpenCode or other agent subscription, reads a screenshot of the window, and writes what you ask for. Free, no account; the plugin is open source and MIT licensed.
 - [Klang Pianissimo Svenska](https://ostt.ai/lp/klang-pianissimo-svenska): Swedish Pianissimo locally with parakeet/pianissimo-sv or through Berget. Model links, Q8_0 setup and compatibility, privacy, OSTT limitations, and links to Danish Pianissimo.
 - [OSTT vs Superwhisper](https://ostt.ai/lp/ostt-vs-superwhisper): What OSTT gives you free that Superwhisper puts behind Pro, including context-aware dictation on your own AI agent subscription, local Parakeet with full GPU support, cloud providers, and file transcription.
